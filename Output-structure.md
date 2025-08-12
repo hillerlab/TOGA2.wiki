@@ -1,6 +1,4 @@
-# Output structure
-
-## Overview
+# Overview
 
 TOGA2 (v2.0.3) has the following output structure (for brevity’s sake, contents of `nextflow/` and `tmp/` directories are not displayed):
 
@@ -78,10 +76,22 @@ TOGA2 (v2.0.3) has the following output structure (for brevity’s sake, content
 * Except for `logs/` contents, TXT format is reserved for single-column projections lists.
 * Heavy files (FASTA sequence files and certain tables) are compressed into gzip format (compression level 5) at the `finalize` step of TOGA2 pipeline. 
 
-## Exploring the directory structure
+# Exploring the directory structure
 * [Top level files](): primary TOGA2 output files, put at the base of the output directory for your convenience;
 * [logs](): run-specific metadata, including initial settings, failed parallel process batches, and extensive runtime logging;
 * [meta](): second-line TOGA2 output, including certain provisional files and more specialised pieces of TOGA2 output;
 * [nextflow](): parallel process executor scripts, configuration files, and execution logs;
 * [tmp](): temporary files directory; keep those only if you plan on restarting/resuming your TOGA2 run in the nearest future;
 * [ucsc_browser_files](): BigBed files and respective indices for UCSC browser reports
+
+## Top level files
+
+## logs/
+
+## meta/
+
+## nextflow/
+
+## tmp/
+
+## ucsc_browser_files
