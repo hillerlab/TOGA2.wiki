@@ -16,7 +16,7 @@
 
 ## Isoform table
 
-## U12 && non-canonical U2 introns file
+## U12 & non-canonical U2 introns file
 
 ## CESAR2 profiles
 
