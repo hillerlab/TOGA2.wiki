@@ -26,10 +26,15 @@ make
 ```
 Note, however, that availability of Cargo, gcc, Nextflow/Para, and cluster job managers within the created environment is left to user’s responsibility. If any of these essential programs is installed on your machine but is not available in the created environment, please modify your $PATH accordingly.
 
+## > Compiling binaries
+### C
+### Cython
+### Rust
+
 ## > Model training
 The final directive in the Makefile trains the models for TOGA2 projection classifier. The resulting models are dumped in the `models/` folder via Python’s `joblib` package.
 >[!NOTE]
-> Stored models are tied to `xgboost` and `joblib` versions they were trained with. If you want to run TOGA2 with environment different from the one TOGA2 was installed with, consider running `/src/python/train_models.py`. 
+> Stored models are tied to `xgboost` and `joblib` versions they were trained with. If you want to run TOGA2 with environment different from the one TOGA2 was installed with, consider running `src/python/train_models.py`.  
 > Mind that by default running the train script <ins>overrides</ins> the models currently stored at `models/`  
 
 # Building the official TOGA2 container
