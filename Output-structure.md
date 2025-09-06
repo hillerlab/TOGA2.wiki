@@ -39,9 +39,11 @@ TOGA2 (v2.0.3) has the following output structure (for brevity’s sake, content
 ├── processed_pseudogenes.bed
 ├── protein_aln.fa.gz
 ├── query_annotation.bed
+├── query_annotation.with_utrs.bed
 ├── query_genes.bed
 ├── query_genes.tsv
 ├── rejected_items.tsv
+├── summary.txt
 ├── tmp
 │   ├── annotation_raw
 │   ├── bed_files_for_browsers
