@@ -1,7 +1,7 @@
 # Mandatory input
 
 ## 2bit genome files
-TOGA2 accepts reference and query genome sequences in .2bit format. Fasta format sequences can be converted into .2bit with UCSC `faToTwoBit` utility:
+TOGA2 accepts reference and query genome sequences in [.2bit](https://genome.ucsc.edu/FAQ/FAQformat.html#format7) format. FASTA format sequences can be converted into .2bit with UCSC `faToTwoBit` utility:
 ```bash
 faToTwoBit in.fasta out.2bit
 ```
