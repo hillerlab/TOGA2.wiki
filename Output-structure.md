@@ -71,12 +71,18 @@ TOGA2 (v2.0.3) has the following output structure (for brevity’s sake, content
 * ${run_id} is the internal TOGA2 run’s name; by default, TOGA2 uses the following naming template: TOGA2_${hours}:${minutes}_${day}.${month}.${year}_${10-digit hex code};
 * ${ucsc_prefix} is a prefix set by the user to be used in the UCSC Genome Browser names; current default value is `HLTOGAannot`.
 
-## General comments
+# General comments
 
-* All table format files have consistent number of tab-separated columns. 
-* All tables except for Bed files also have headers; if you spot an output table missing any header, please contact TOGA2 team.
+* All table format files (`.tsv`) have consistent number of tab-separated columns. 
+* All table format files (`.tsv`) also have headers; if you spot an output table missing any header, please contact TOGA2 team.
 * Except for `logs/` contents, TXT format is reserved for single-column projections lists.
-* Heavy files (FASTA sequence files and certain tables) are compressed into gzip format (compression level 5) at the `finalize` step of TOGA2 pipeline. 
+* Heavy files (FASTA sequence files and certain tables) are compressed into gzip format (compression level 5) at the `finalize` step of TOGA2 pipeline.
+* All general file formats used correspond to their standard description:
+    * BED: https://genome.ucsc.edu/FAQ/FAQformat.html#format1
+    * GFF: https://genome.ucsc.edu/FAQ/FAQformat.html#format3
+    * bigBed: https://genome.ucsc.edu/goldenPath/help/bigBed.html
+    * FASTA: https://arep.med.harvard.edu/seqanal/fasta.html
+    * 2bit: https://genome.ucsc.edu/FAQ/FAQformat.html#format7
 
 # Exploring the directory structure
 * [Top level files](): primary TOGA2 output files, put at the base of the output directory for your convenience;
@@ -100,7 +106,7 @@ Data on transcripts and genes annotated in the query assembly
 Files describing homology relationships between reference and query items, 
 
 * [orthology_scores.tsv]()
-* [orthology_classification.tsv()
+* [orthology_classification.tsv]()
 
 ### Gene classification
 Data on functional conservation of annotated homologs, gene loss, and inactivating mutations in the query
@@ -131,32 +137,82 @@ Overview of TOGA2 results, including items discarded from the final output
 
 #### query_annotations.bed
 
-The ultimate TOGA2 annotation output, containing all projections annotated by TOGA2 in Bed12 format. 
+The ultimate TOGA2 annotation output, containing all projections annotated by TOGA2 in [BED12](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) format. This file contains:
+
+* a final set of annotated orthologous projections, including those classified as Lost or Missing;
+* paralogous projections for transcripts which ended up without predicted orthologs in the query;
+* (if `--annotate_processed_pseudogenes` flag was set:) processed pseudogene projections with loss status of Intact or Fully Intact 
+
+```
+chr4	120267916	120287252	NM_001291281.3#FOXO6#5	0	-	120267916	120287252	0,0,100	3	475,593,414,	0,673,18922,
+```
+[BED12](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) fields are:
+* `chrom`: name of the chromosome (contig, scaffold, etc.) the projection was annotated in (`chr4`);
+* `chromStart`: start of the annotated item in the query (`120267916`);
+* `chromEnd`: end of the annotated item in the query (`120287252`);
+* `name`: projection name in TOGA2 notation (input_transcript#chain_number(s)) (`NM_001291281.3#FOXO6#5`)
+    * Fragmented projections bear chain numbers for all annotated fragments as a comma-separated list, e.g. `ENST00000369354.7#PDE4DIP#528,345`
+    * Intact processed pseudogenes/retrogenes are designated with “#retro” postfix, e.g. NM_001354845.2#CCNB1#26913#retro
+* `score`: set to `0` in the output BED files;
+* `thickStart`: start of the annotated coding sequence in the projection (`120267916`);
+    * in `query_annotation.bed`, equals `chromStart`
+* `thickEnd`: end of the annotated coding sequence in the projection (`120287252`); 
+    * in `query_annotation.bed`, equals `chromEnd`:
+* `itemRgb`: colour in RGB format corresponding to the projection loss status (`0,0,100`);
+* `blockCount`: number of exons in this projection (`3`);
+* `blockSizes`: exon sizes, listed from 5’ to 3’ (`475,593,414`);
+* `blockStarts`: relative start positions of exons, listed from 5’ to 3’ (`0,673,18922,`). Position 0 corresponds to `chromStart`
 
 For all projections that reached the CESAR alignment step and all exons aligned by CESAR, see `meta/query_annotation.with_discarded_exons.bed`.
 
 #### query_annotation.with_utrs.bed
 
-Counterpart of query_annotation.bed with added untranslated regions (UTR) annotation, in Bed12 format. Does not appear if TOGA2 `--no_utr_annotation` flag was set.
+Counterpart of query_annotation.bed with added untranslated regions (UTR) annotation, in [BED12](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) format. Does not appear if TOGA2 `--no_utr_annotation` flag was set.
+```
+chr4	120267078	120287743	NM_001291281.3#FOXO6#5	0	-	120267916	120287252	0,0,100	3	1313,593,905,	0,1511,19760,
+```
+Field specification is the same as in `query_annotation.bed`. Important differences are:
+* If `chromStart` != `thickStart`, the projection has annotated UTR sequence upstream (from the 5’-side). Likewise, if `chromEnd` != `thickEnd`, projection has an annotated UTR from the downstream (3’) side;
+* `blockCount` contains the total number of exons, including both protein-coding and untranslated ones. Exon containing both coding and untranslated sequence are counted once;
+* `blockSizes` and `blockStarts` contain sizes and relative start positions for both coding and untranslated exons. xon containing both coding and untranslated sequence are counted once.
 
 #### query_genes.tsv
 
-‘Long data’ mapping between inferred query genes (loci) and isoforms encoded by/residing in them:
+Tab-separated list of all orthologous projections that are assigned to a query gene. The list is always given as pairs of:
 * `query_gene`: name of query gene/locus
 * `projection`: projection identifier for a transcript annotated by TOGA2 in this locus
 
-See [Query gene naming in TOGA2]() for logic behind query gene names
+```
+query_gene	projection
+ENSG00000206579	ENST00000327381.7#XKR4#143
+ENSG00000104237	ENST00000220676.2#RP1#143
+ENSG00000104237	ENST00000636932.1#RP1#143
+reg_2	ENST00000398004.4#SLC35E3#35324
+```
+Note that this file represents gene-projection in ‘long data’ format: f multiple projections correspond to a single query gene, each of these gets a separate line in the file.
+Query genes are named after their orthologs in the reference. Loci that do not have an established ortholog (having only Lost/Missing projections assigned to them) are named in the `reg_${id_number}` format. See [Query gene naming in TOGA2]() for more logic behind query gene names.
 
 #### query_genes.bed
 
-Six-column BED file containing coordinates for genes listed in `query_genes.tsv`
+[BED6](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) file containing coordinates for genes listed in `query_genes.tsv`:
+```
+chr1	3216021	3671348	ENSG00000206579	0	-
+chr1	4120003	4352825	ENSG00000104237	0	-
+chr1	3531794	3532739	reg_2	0	+
+```
 
 #### processed_pseudogenes.bed
 
-Processed pseudogene annotation in Bed9/Bed12 format. The number of columns depends on TOGA2 starting settings:
+Processed pseudogene annotation in [BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1)9/BED12 format. The number of columns depends on TOGA2 starting settings:
 
-* if `--annotate_processed_pseudogenes` is set, the file contains annotated pseudogene projections in Bed12 format;
-* otherwise, overlapping query spans are merged into processed pseudogene regions and presented in Bed9 format
+* if `--annotate_processed_pseudogenes` is set, the file contains annotated pseudogene projections in BED12 format; RGB colour in column 9 represents the loss status of the projection: 
+```
+chr14	103370464	103371423	ENST00000222286.9#GAPDHS#294601	0	-	103370464	103371423	255,160,120	1	959,	0,
+```
+* otherwise, overlapping query spans are merged into processed pseudogene regions and presented in BED9 format; RGB colour in column 9 is set to pink:
+```
+chr14	103370464	103371423	ENST00000222286.9#GAPDHS#294601	0	-	103370464	103371423	250,50,200
+```
 
 ### Orthology inference
 
@@ -193,17 +249,17 @@ Columns are:
 * `orthology_class`: orthology relationship class (one2one)
 
 Orthology relationship classes correspond to TOGA1 categories:
-* one2zero
-* one2one
-* one2many
-* many2one
-* many2many
+* one2zero: reference gene has no annotated orthologs in the query, or all of its projections were classified as lost/missing; 
+* one2one: reference gene has precisely one ortholog in the query; 
+* one2many: reference gene has more than one ortholog in the query, indicating gene duplication in the query or gene loss in the reference;
+* many2one: multiple reference genes are orthologous to a single query locus; indicates gene loss in the query or gene duplication in the reference;
+* many2many: confounded orthology relationship, with multiple reference genes being classified as orthologous to multiple shared query loci.
 
 ### Gene conservation
 
 #### inactivating_mutations.tsv
 
-Table containing data all identified mutations, tab-separated. This file is similar to  inact_mut_check.tsv from TOGA1; however, its format was restructured and features referring to projections are now listed in meta/transcript_meta.tsv
+Tab-separated table containing data on all identified mutations. This file is similar to  inact_mut_check.tsv from TOGA1; however, its format was restructured and features referring to projections are now listed in `meta/transcript_meta.tsv`
 
 For the sake of consistency with TOGA1, this file contains data on all tracked mutations, including those not treated as inactivating (start/stop codon losses, U12/non-canonical U2 splice sites, compensated frameshifts, and intron gains). Consult 
 [Inactivating mutations]() for more information on mutation types and their impact on loss status classification.
@@ -234,7 +290,7 @@ For the list of mutation types and masking reasons, as well as their impact on l
 
 #### loss_summary.tsv
 
-Three-column tab-separated file listing the classification of projections, transcripts and genes in the query. Successor of TOGA1’s loss_summ_data.tsv. 
+Three-column tab-separated table listing the classification of projections, transcripts and genes in the query. Successor of TOGA1’s loss_summ_data.tsv. 
 ```
 level	entry	status
 PROJECTION	ENST00000641156.1#OR56A4#1995	FI
@@ -257,7 +313,7 @@ For gene loss classification procedure and available loss classes, consult the
 
 #### codon_aln.fa(.gz)
 
-Multi-fasta file listing the pairwise codon alignments between reference and query nucleotide sequences for all projections. Compressed into gzip format by default.
+Multi-FASTA file listing the pairwise codon alignments between reference and query nucleotide sequences for all projections. Compressed into gzip format by default.
 Individual codons are separated by space. 
 ```
 >ENST00000393432.9#HNRNPH1#13270| 13270 | CODON | REFERENCE
@@ -273,7 +329,7 @@ Fasta headers contain the following fields separated with pipe-with-whitespaces 
 
 #### exon_aln.fa(.gz)
 
-Multi-fasta file listing the nucleotide sequence alignments per exon between reference and query exons. Compressed into gzip format by default.
+Multi-FASTA file listing the nucleotide sequence alignments per exon between reference and query exons. Compressed into gzip format by default.
 Reference-query exon pairs are presented projection-wise in the ascending exon number order. Exon numeration starts with 1 and follows exon order in the reference transcript. This means, exons merged in the query due to precise intron deletion are still presented as separate entries; likewise, exons split in the query due to intron gain are presented as single entities, with query intron sequence given in lowercase. 
 Note that only coding sequence exons are considered, even if untranslated region annotation was not disabled.
 ```
@@ -301,7 +357,7 @@ Fasta headers contain the following fields, separated with a pipe-with-whitespac
     * `query_exon`: keyword to indicate that the following sequence is the query exon   
 
 #### protein_aln.fa(.gz)
-Aggregated pairwise amino acid sequence alignments for annotated projections. Compressed into gzip format by default.
+Aggregated pairwise amino acid sequence alignments for annotated projections in FASTA format. Compressed into gzip format by default.
 ```
 >NM_001252010.2#LUZP2#436 | PROT | REFERENCE
 MKFSPAHYLLPLLPALVLSTR-QDYEELEKQLKEVFKERSTILRQLTKTSRELDGIKVNLQSLKNDEQSAKTDVQKLLELGQKQREEMKSLQEALQNQLKETSEKAEKHQATINFLKTEVERK-SKMIRDLQNE---AQQLTDLEQKLAVAKNELEKAA-LD-R-ESQMKAMKETV-QLCLTSVFRDQPPPPLSLITSNPTRMLLPPRNIASKLPDAAAKSK---PQQSASGNNESSQV-EST---KEGNPSTTACDSQD--EGR-PCSMKHKESPPSNATAETEPIPQ-KLQMPPCSECEVKKAPEKPLTSFEGMAAREEKIL*
@@ -317,7 +373,7 @@ Fasta headers contain the following fields, separated with a pipe-with-whitespac
 
 #### nucleotide.fa(.gz)
 
-A multi-fasta file containing annotated query transcripts (coding sequences only). Compressed into gzip format by default.
+A multi-FASTA file containing annotated query transcripts (coding sequences only). Compressed into gzip format by default.
 ```
 >ENST00000315273.4#ASAP2#4707
 ATGCCAGAACAGATCTCCGTGTCGGAATTCATAGCCGAGACCCTTGAGGACTACAAGGCGCCCACGGCCTATAGCTTCACCACGCGCACGGCCCAGTGCCGGGACACCATGTCGGCCATCGAGGAGGCCTTGGAGAAAATACTTAGTCTTACAACTCTCACGGGCGACGGCTTCAAGTTCCAATTTTTTGATGCCATTGTAAGTATGGGTGATCTACACAATAAATTGATTGACAAGAATTATAATGACTATAAAGAGACTTGCCAAGATTGAAGAATTCGAATCAATCCACACTTATCTCCTTGTACTAAGGTCAAATCTAAGTGGATCAAGGAACTTCATATAAAACCAGAGACACTGAAACTTATAGAGGAGAAAGTGGGGAAAAGCCTTGAAGATATGGGCACAGGGGAAAAATTCCTGAACAGAACAGCAATGGCTTGTGCTGTCTATGAAGTGCAGTGTGGGTATCCTGTACTTATGGTTATTATTCACTTTTTAGCACCACTCCAGCCATCTTTTAACAGAGCTACACTTGGGAAAACCATCATATTAAAAGACATTGTCAAAGTTCAAGAAGAAATGAAAGGTAATTTTCACGAGGGCCAAGATGCTCAGATTAAAAAATATTTTATGTTTGAGTCAATGCAGGGTTCTGGGCAGCCCCAGAGCAGCTTAGGACAGGTCAGGAAATTGAGGCTGAGAGGTAAGAAGAACCCTATCTCACTGGTTAGCTGTGTGTTGTCCCACTCAGAAGAGGTGGCTGAGCCATGTGAGACAGCTTACCACTCACTGGAGGCTTTCTGTAGGGCTCCTACCCTGCCCACAGAGGGCCTGGAGGCCCTTAAGGACACCAGACAGAACATTTCAGACCAGATGATTTATTCTATGATCCCAGCTGACTTTGTGAGGATGAAGAAGATGGACAACTGGCCAGCAAGTAACAGTGGGAGAATCAGTCCCAAGAGTTTCTCAAGACACACTGAGATAGGTGCTCAGTGCTCTCACCTTCTGTCTGTCTGTCTGTCTACCAGGCTGGCCTTGATCTCAGAAATCTGCCTGCCTCTGCCTCCCAAAGGCATTTCTTTTAAGTATATCGACGTTATTTTTTATTTATCTATTTTTAACTTGTCTGCAAAACATAAGGAAGCTGTTCAAGCCAGGGAATCAAGCCAGCAAAACAAAGATACATTAAGCAGGGAGAGGAGACTCAACCTCAGAGTTCTGGTGTGACAGCCATGAGAAGCAGCAGTACATGTTATCCAGCTCAATCAGAAAAAATCCTTTATGTGAAGGAAATGATATCCACATGGAGGAGGGGTTTCTTCCCCACCCCACCTCATCCAATCAGAATTCACACATGCTCCAGGCACAAGCTTAGGTCATTCACAGATAGGCTGACAGGTCTGGATCACGAGGAACTGTCCAGCCTGGCAGGCAGCCCACACATGCAGCCTCACTATGTGAAAAGTCACACTCTAGAAGGTTCTAGGTCCCTGTGTAGAAAGTGCCTGCCAATGTCTGCAGCACTGGCTTTTGTCAGAGACCATCCCTTGAGAAAGCAAGCCCTTCACAATCTCCCTAGGCAGGACTCTAACCCATTCTCCAAGACGATGTCCCTCCCTGCTGCCCCCATGCACCAAGATCTTAGTGCTGTCAAATCTAAGTGGATCAAGGAACTTCACATAAAACCAGAGACACTGAAACTTATAGAGGAGAAAGTGATTTGGCACCCTCACACAGACATACATACAAGAAAAACACCAATGCCTGTGAAATAA
@@ -325,7 +381,7 @@ ATGCCAGAACAGATCTCCGTGTCGGAATTCATAGCCGAGACCCTTGAGGACTACAAGGCGCCCACGGCCTATAGCTTCAC
 Headers contain projection names in TOGA2 format (input_transcript#chain_number(s)).
 
 #### exon_seqs.2bit
-Compressed and indexed file in UCSC’s 2bit format that contains all query transcript sequences.
+Compressed and indexed file in UCSC 2bit format that contains all query transcript sequences.
 
 Fasta headers are query projection identifiers. In the sequence line, all coding nucleotides are  uppercase, with lowercase `n` symbols being used to delimit individual exon sequences. If two or more n symbols follow each other, the respective exon(s) were not aligned or were classified as missing/deleted by TOGA2.
 
