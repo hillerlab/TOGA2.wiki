@@ -75,7 +75,7 @@ TOGA2 (v2.0.3) has the following output structure (for brevity’s sake, content
 
 * All table format files (`.tsv`) have consistent number of tab-separated columns. 
 * All table format files (`.tsv`) also have headers; if you spot an output table missing any header, please contact TOGA2 team.
-* Except for `logs/` contents, TXT format is reserved for single-column projections lists.
+* Except for `logs/` contents and `summary.txt` file, `.txt` format is reserved for single-column projections lists.
 * Heavy files (FASTA sequence files and certain tables) are compressed into gzip format (compression level 5) at the `finalize` step of TOGA2 pipeline.
 * All general file formats used correspond to their standard description:
     * BED: https://genome.ucsc.edu/FAQ/FAQformat.html#format1
@@ -127,7 +127,7 @@ Full sequences for annotated transcripts
 * [nucleotide.fa(.gz)]()
 * [exon_seqs.2bit]()
 
-### Summaries
+### Information about the TOGA2 run
 Overview of TOGA2 results, including items discarded from the final output
 
 * [rejected_items.tsv]()
@@ -396,7 +396,7 @@ ATGGCACAATCTTACCGTGAATACCATGTTCATTAAAAAGAAAGCAAAAT
 >[!WARNING]
 > This file is heavily optimised for downstream analysis. Do not use it for exon nucleotide sequence extraction unless you know what you’re doing.
 
-### Summaries
+### Information about the TOGA2 run
 
 #### rejected_items.tsv
 
