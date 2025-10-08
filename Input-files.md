@@ -15,7 +15,14 @@ faToTwoBit in.fasta out.2bit
 
 ### Extracting alignment chains from HAL multiple genome alignment format
 
+### Chain file sanity checklist
+For chain file general description, consult with the [UCSC documentation](https://genome.ucsc.edu/goldenpath/help/chain.html). This is a non-exhaustive list of common chain file format violations . 
+1. Chain entries must be separated by a blank line (see example in the [UCSC documentation](https://genome.ucsc.edu/goldenpath/help/chain.html)). This heuristic is used by [chaintools](https://github.com/alejandrogzi/chaintools) for fast chain file parsing, with its violation not being anyhow mitigated by TOGA2. If your chain file does not contain blank line separators, insert them with this or similar command:
+``````
+
 ## Reference annotation Bed file
+
+### Bed file sanity checklist
 
 ### Converting GTF/GFF files into Bed12 format
 
