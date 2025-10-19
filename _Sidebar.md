@@ -18,3 +18,4 @@
     * [tmp/]()
     * [nextflow]()
 * [Interpreting TOGA2 results]()
+* [Glossary]()
