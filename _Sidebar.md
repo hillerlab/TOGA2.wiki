@@ -16,7 +16,7 @@
     * [meta/]()
     * [logs/]()
     * [tmp/]()
-    * [nextflow]()/
-    * [ucsc_browser_files]()/
+    * [nextflow/]()
+    * [ucsc_browser_files/]()
 * [Interpreting TOGA2 results]()
 * [Glossary]()
