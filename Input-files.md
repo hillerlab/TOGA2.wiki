@@ -41,8 +41,9 @@ Below is a non-exhaustive list of potential quirks to check your chain files for
 > To be expanded
 
 ### Bed file sanity checklist
-> [!NOTE] 
-> To be expanded
+1. TOGA2 uses certain special characters as delimiters in the output data, limiting the number of symbols valid for use in input transcripts’ names. The accepted symbols include Latin alphabet letters (upper- and lowercase), digits, dots (‘.’), hyphens (‘-‘), and sharps (‘#’). Transcripts containing any other symbols are discarded at the initial step of TOGA pipeline. 
+    * Despite being the primary field delimiter in query transcripts’ names, the sharp (‘#’) symbol is accepted in reference transcripts. Annotation files provided with TOGA2 release version contain reference gene names separated from transcript identifiers by sharp (`${transcript_id}#${gene_id}`) to facilitate results analysis and interpretation, and we highly recommend the users to format transcript names in the similar manner. <u>Note</u> that additional data contained in transcript names are not anyhow used by TOGA2, and gene names added to transcripts <u>do not</u> serve as a substitute to input isoform file.
+2. The `prepare-input` mode automatically tests the input annotation for the points listed above. Running preparation pipeline on your input data before running TOGA2 annotations is highly recommended.
 
 ### Converting GTF/GFF files into Bed12 format
 > [!NOTE] 
@@ -65,3 +66,5 @@ Below is a non-exhaustive list of potential quirks to check your chain files for
 ## Transcript URL table
 > [!NOTE] 
 > To be expanded
+
+# TOGA2 `prepare-input` mode
