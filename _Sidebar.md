@@ -15,7 +15,7 @@
     * [Top level files](https://github.com/hillerlab/TOGA2/wiki/Output-structure)
     * [meta]()
     * [logs]()
-    * [tmp](https://github.com/hillerlab/TOGA2/wiki/tmp)
+    * [tmp](https://github.com/hillerlab/TOGA2/wiki/tmp-)
     * [nextflow]()
     * [ucsc_browser_files]()
 * [Interpreting TOGA2 results]()
