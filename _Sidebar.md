@@ -19,4 +19,5 @@
     * [nextflow]()
     * [ucsc_browser_files]()
 * [Interpreting TOGA2 results]()
+* [Logging & troubleshooting](https://github.com/hillerlab/TOGA2/wiki/Logging-&-troubleshooting)
 * [Glossary]()
