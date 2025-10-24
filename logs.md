@@ -1,0 +1,1 @@
+For more information on log interpretation and TOGA2 troubleshooting, see [Logs & troubleshooting](https://github.com/hillerlab/TOGA2/wiki/Logs-&-troubleshooting)
