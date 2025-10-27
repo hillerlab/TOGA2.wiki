@@ -95,6 +95,20 @@ While the exact error has not been reported here, you can still infer that execu
 
 # Setting e-mail notifications
 
+Setting e-mail notifications is a convenient way of controlling multiple parallel TOGA2 runs without any manual progress checkup involved. To enable notifications, provide your e-mail address with `--email ${your_email_address} argument. General reasons for e-mail notifications include:
+* TOGA2 pipeline crash (see box in the [Standard output log and `TOGA2.log` section]() for the list of unprocessed scenarios)
+* Successful TOGA2 pipeline execution, partial runs;
+* Failed sanity checks 
+
+> [!NOTE]
+> E-mail notifications are currently available only for `run` mode
+
+TOGA2 sends e-mail notifications via `mailx` utility. Due to `mailx` requiring proper mail server setup on the user’s side, <u>its installation is left for user</u>. Its availability in the run environment is still checked at the initial pipeline step. If you enable e-mail notification but `mailx` is missing from your `$PATH`, TOGA2 dies soon after launching with the following error message:
+```
+[YYYY-MM-DD H:M:S][toga_main.py] - CRITICAL: E-mail notification was requested by the user but executable "mailx" was not provided, with no defaults in $PATH
+```
+If your `mailx` server is improperly configured, TOGA2 will die with the respective technical error reported to the log upon its first attempt to send you an e-mail notification.
+
 # Reporting an error 
 TOGA2 strives to maintain lucid, user-friendly execution logging and documentation. If you encounter a technical error or any inconsistency in the produced results, we encourage you to inspect the output logs and go through the pages of this Wiki first. Most of the time, following the execution logs in top-down fashion (TOGA2 main log -> Nextflow logs -> batchwise logs) helps correctly identify the reason for the encountered problem.
 
