@@ -12,7 +12,7 @@
     * [Rejection reasons]()
 * [Using SpliceAI predictions with TOGA2]()
 * [Output description](https://github.com/hillerlab/TOGA2/wiki/Output-structure)
-    * [Top level files](https://github.com/hillerlab/TOGA2/wiki/Output-structure)
+    * [Top level files](https://github.com/hillerlab/TOGA2/wiki/Top-level-files)
     * [meta]()
     * [logs]()
     * [tmp](https://github.com/hillerlab/TOGA2/wiki/tmp-)
