@@ -22,13 +22,17 @@ TOGA was developed and tested with pairwise genome alignment data produced by [t
 
 ### Chain file sanity checklist
 Below is a non-exhaustive list of potential quirks to check your chain files for. For general chain file format description, consult with the [UCSC documentation](https://genome.ucsc.edu/goldenpath/help/chain.html).
-1. Chain entries must be separated by a blank line (see example in the [UCSC documentation](https://genome.ucsc.edu/goldenpath/help/chain.html)). This heuristic is used by [chaintools](https://github.com/alejandrogzi/chaintools) for fast chain file parsing, with its violation not being anyhow mitigated by TOGA2. If your chain file does not contain blank line separators, insert them with the following or similar command: 
+1. Chain entries must be separated by a blank line (see example in the [UCSC documentation](https://genome.ucsc.edu/goldenpath/help/chain.html)). This heuristic is used by [chaintools](https://github.com/alejandrogzi/chaintools) for fast chain file parsing, with its violation not being anyhow mitigated in TOGA2. If your chain file does not contain blank line separators, insert them with the following or similar command: 
 
     ```
     sed -i ’1p; /chain/s/^/\n/g’ in.chains
     ```
-
-2. The minimal chain score considered by TOGA2 is regulated by parameters `-mcs/--min_chain_score` and `-minscore/--min_orthologous_chain_score`; chains with with score x < `min_chain_score` are filtered out at the initial TOGA step, and those with score  x < `min_orthologous_chain_score` are not used for annotation of loci other than processed pseudogenes/retrogenes. By default, both parameters are set to 15.000, which filters out most of the spurious low-quality chain for vertebrate genome alignments. If your chains are inherently fragmented and low-scored, however, default filters might lead to important orthology data being lost. To check how chain alignment scores are distributed, extract them from the chain files: 
+    While this requirement might be alleviated in future `chaintools` releases, we encourage the user to stick to the UCSC format to avoid potential problems.
+2. In the same vein, [chaintools](https://github.com/alejandrogzi/chaintools) struggles with parsing metadata lines. This restriction might be alleviated in future `chaintools` releases as well, otherwise consider removing those lines from your chain file:
+   ```
+   sed -i ’/^#/d’ in.chains
+   ```
+3. The minimal chain score considered by TOGA2 is regulated by parameters `-mcs/--min_chain_score` and `-minscore/--min_orthologous_chain_score`; chains with with score x < `min_chain_score` are filtered out at the initial TOGA step, and those with score  x < `min_orthologous_chain_score` are not used for annotation of loci other than processed pseudogenes/retrogenes. By default, both parameters are set to 15.000, which filters out most of the spurious low-quality chain for vertebrate genome alignments. If your chains are inherently fragmented and low-scored, however, default filters might lead to important orthology data being lost. To check how chain alignment scores are distributed, extract them from the chain files: 
 
     ```
     awk ‘($1 == “chain”){print $2}’ in.chain > scores.txt
@@ -42,7 +46,7 @@ Below is a non-exhaustive list of potential quirks to check your chain files for
 
 ### Bed file sanity checklist
 1. TOGA2 uses certain special characters as delimiters in the output data, limiting the number of symbols valid for use in input transcripts’ names. The accepted symbols include Latin alphabet letters (upper- and lowercase), digits, dots (‘.’), hyphens (‘-‘), and sharps (‘#’). Transcripts containing any other symbols are discarded at the initial step of TOGA pipeline. 
-    * Despite being the primary field delimiter in query transcripts’ names, the sharp (‘#’) symbol is accepted in reference transcripts. Annotation files provided with TOGA2 release version contain reference gene names separated from transcript identifiers by sharp (`${transcript_id}#${gene_id}`) to facilitate results analysis and interpretation, and we highly recommend the users to format transcript names in the similar manner. <u>Note</u> that additional data contained in transcript names are not anyhow used by TOGA2, and gene names added to transcripts <u>do not</u> serve as a substitute to input isoform file.
+    * Despite being the primary field delimiter in query transcripts’ names, the sharp (‘#’) symbol is accepted in reference transcripts. Annotation files provided with TOGA2 release version contain reference gene names separated from transcript identifiers by sharp (`${transcript_id}#${gene_id}`) to facilitate results analysis and interpretation, and we highly recommend the users to format transcript names in the similar manner. <u>Note</u> that additional data contained in transcript names are not anyhow used by TOGA2, and gene names added to transcripts <u>do not</u> serve as a substitute for input isoform file.
 2. The `prepare-input` mode automatically tests the input annotation for the points listed above. Running preparation pipeline on your input data before running TOGA2 annotations is highly recommended.
 
 ### Converting GTF/GFF files into Bed12 format
