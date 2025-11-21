@@ -55,8 +55,8 @@ As a consequence of point 3, the only paralogous and processed pseudogene projec
 
 ## Query gene naming
 Query gene names are named in two steps:
-* at the gene_inference step, identified query genes are assigned a technical name in the reg_${num} notation. If you halt execution at this step or anywhere else prior to the finalize step, genes will preserve these names
-* at the finalize step, the refined query gene predictions get their names after their orthologous genes in the reference. Orthology relationship between reference and query genes is based on the orthology_classification.tsv contents. Inactivated and non-orthologous query genes get specific prefixes to their names.
+* at the `gene_inference` step, identified query genes are assigned a technical name in the reg_${num} notation. If you halt execution at this step or anywhere else prior to the `finalize` step, genes will preserve these names
+* at the `finalize` step, the refined query gene predictions get their names after their orthologous genes in the reference. Orthology relationship between reference and query genes is based on the orthology_classification.tsv contents. Inactivated and non-orthologous query genes get specific prefixes to their names.
 
 >[!NOTE]
 >Before version 2.0.5, TOGA2 retained reg_${num} for lost and missing orthologs, paralogs, and processed pseudogenes in the final output files.
