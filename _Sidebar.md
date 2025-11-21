@@ -19,5 +19,6 @@
     * [nextflow]()
     * [ucsc_browser_files]()
 * [Interpreting TOGA2 results]()
+    * [Query projection & gene notation](https://github.com/hillerlab/TOGA2/wiki/Query-projection-&-gene-notation)
 * [Logging & troubleshooting](https://github.com/hillerlab/TOGA2/wiki/Logging-&-troubleshooting)
 * [Glossary]()
