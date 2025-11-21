@@ -2,7 +2,7 @@
 
 TOGA2 is a revised version of Tool to infer Orthologs from Genome Alignments, which doubles down on the strong points of the original tool while reducing memory and runtime requirements and adding multiple new features.
 
-# How to read this Wiki
+# How to use this Wiki
 This documentation is aimed to provide you with all the necessary information on how to install, run, and analyse the results of TOGA2. The contents are loosely organised into the following major blocks:
 * TOGA2 installation
 * Input file preparation
