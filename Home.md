@@ -36,7 +36,7 @@ To facilitate user experience, most of the pages have short introduction section
     * [logs](https://github.com/hillerlab/TOGA2/wiki/logs)
     * [tmp](https://github.com/hillerlab/TOGA2/wiki/tmp-)
     * [nextflow]()
-    * [ucsc_browser_files]()
+    * [ucsc_browser_files](https://github.com/hillerlab/TOGA2/wiki/ucsc_browser_files)
 * [Interpreting TOGA2 results]()
     * [Query projection & gene notation](https://github.com/hillerlab/TOGA2/wiki/Query-projection-&-gene-notation)
 * [Logging & troubleshooting](https://github.com/hillerlab/TOGA2/wiki/Logging-&-troubleshooting)
