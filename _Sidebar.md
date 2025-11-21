@@ -1,5 +1,6 @@
 # Contents
 
+* [Start page](https://github.com/hillerlab/TOGA2/wiki)
 * [Installation](https://github.com/hillerlab/TOGA2/wiki/Installation)
 * [Input files](https://github.com/hillerlab/TOGA2/wiki/Input-files)
 * [Pipeline description]()
