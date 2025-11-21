@@ -88,8 +88,12 @@ While the exact error has not been reported here, you can still infer that execu
 ## Runtime sanity checks
 
 ## `summary.txt`
+>[!NOTE]
+>To be expanded
 
 ## `rejected_items.tsv`
+>[!NOTE]
+>To be expanded
 
 # Restarting TOGA2 runs
 
