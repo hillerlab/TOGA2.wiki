@@ -3,43 +3,44 @@
 ## Gene annotation
 
 Data on transcripts and genes annotated in the query assembly
-* [query_annotation.bed]()
-* [query_annotation.with UTRs.bed]()
-* [query_genes.tsv]()
-* [query_genes.bed]()
-* [processed_pseudogenes.bed]()
+* [query_annotation.bed](#query_annotation.bed)
+* [query_annotation.with_utrs.bed](#query_annotation.with_utrs.bed)
+* [query_genes.tsv](#query_genes.tsv)
+* [query_genes.bed](#query_genes.bed)
+* [processed_pseudogenes.bed](#processed_pseudogenes.bed)
 
 ## Orthology inference
 Files describing homology relationships between reference and query items, 
 
-* [orthology_scores.tsv]()
-* [orthology_classification.tsv]()
+* [orthology_scores.tsv](#orthology_scores.tsv)
+* [orthology_classification.tsv](#orthology_classification.tsv)
 
 ## Gene classification
 Data on functional conservation of annotated homologs, gene loss, and inactivating mutations in the query
 
-* [loss_summary.tsv]()
-* [inactivating_mutations.tsv]()
+* [loss_summary.tsv](#loss_summary.tsv)
+* [inactivating_mutations.tsv](#inactivating_mutations.tsv)
 
 ## Alignments
 Alignments between reference transcripts and their annotated homologs in the query
 
-* [codon_aln.fa(.gz)]()
-* [exon_aln.fa(.gz)]()
-* [protein_aln.fa(.gz)]()
+* [codon_aln.fa(.gz)](#codon_aln.fa(.gz))
+* [exon_aln.fa(.gz)](#exon_aln.fa(.gz))
+* [protein_aln.fa(.gz)](#protein_aln.fa(.gz))
 
 ## Annotated sequences
 Full sequences for annotated transcripts
 
-* [nucleotide.fa(.gz)]()
-* [protein.fa(.gz)]()
-* [exon_seqs.2bit]()
+* [nucleotide.fa(.gz)](#nucleotide.fa(.gz))
+* [protein.fa(.gz)](#protein.fa(.gz))
+* [exon_seqs.2bit](#exon_seqs.2bit)
 
 ## Information about the TOGA2 run
 Overview of TOGA2 results, including items discarded from the final output
 
-* [rejected_items.tsv]()
-* [summary.txt]()
+* [rejected_items.tsv](#rejected_items.tsv)
+* [toga.table(.gz)](toga.table(.gz))
+* [summary.txt](#summary.txt)
 
 # Gene annotation
 
