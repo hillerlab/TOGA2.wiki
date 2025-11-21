@@ -20,6 +20,16 @@ By default, a single projection corresponds to a single orthologous reference tr
     chr1	64691390	64691400	XM_011530210.3#DRICH1#239649,25163$1	0	+	64691390	64691400	130,130,130	1	10,	0, ## contains the first projection’s exon
     chr16	16864784	16912108	XM_011530210.3#DRICH1#239649,25163$2	0	-	16864784	16912108	130,130,130	3	188,33,28,	0,17450,47296, ## contains the last projection’s exon
    ```
+>[!TIP]
+>Among other things, projection postfixes facilitate quick results analysis. For example, to get the total number of annotated orthologous transcript, you can use the following or similar command:
+>```
+>grep -Fv “#retro” query_annotation.bed | grp -Fv “#paralog” | cut -f4 | cut -d’$’ -f1 | sort -u | wc -l
+>```
+>Note that you have to split projection names by the dollar sign (‘$’) to account for potential fragmented projections. Conversely, paralogous and retrogene projections are guaranteed not to be fragmented. To get the number of predicted paralogs or retrogenes, do the following:
+>```
+> grep -Fc “#paralog” query_annotation.bed ## or replace “#paralog” with “#retro"
+>```
+
 >[!NOTE]
 >Projection names are assigned at the `alignment`, meaning that a single `transcriptId#chainId` projection identifier corresponds to the same projection in all the `alignment` step output files (`query_annotation.bed`, `query_genes.tsv`, `nucleotide.fa(.gz)`, etc.). Note, however, that `#paralog` and `#retro` suffixes are double-checked and fixed at the `finalize` step. Certain files outside from the top output level (e.g., `meta/` directory contents) are not revised at the this step and therefore do not contain these suffixes. To check their data in the `meta/` files, strip the additional suffixes first:
 >```
