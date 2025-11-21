@@ -241,3 +241,7 @@ retro_ENSG00000029993	ENST00000325307.12#HMGB3#13785#retro
 ```
 chr1	4880048	4880651	retro_ENSG00000029993	0	-
 ```
+>[!TIP]
+>Just like with projections, you can use gene prefixes for quick results analysis. For example, the following one-liner gets the number of functional orthologous genes:
+>```
+>grep -Ev "(retro)|(paralog)|(lost)|(missing)_” query_genes.tsv | cut -f1 | sort -u | wc -l 
