@@ -12,7 +12,7 @@ faToTwoBit in.fasta out.2bit
 ### Aligning genomes with recommended pipeline
 TOGA was developed and tested with pairwise genome alignment data produced by [the Hiller Lab LASTZ pipeline](https://github.com/hillerlab/make_lastz_chains/tree/main). The pipeline produces high-scoring, highly contiguous alignment chains ideal for TOGA annotation, and the list of software requirements (Python, Nextflow, UCSC utilities) overlaps significantly with that of TOGA, facilitating their joint installation and use.
 
-### Aligning genomes with custom pipeline
+### Aligning genomes with custom pipelines
 > [!NOTE] 
 > To be expanded
 
