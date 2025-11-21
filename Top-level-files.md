@@ -5,6 +5,7 @@
 Data on transcripts and genes annotated in the query assembly
 * [query_annotation.bed](#query_annotation.bed)
 * [query_annotation.with_utrs.bed](#query_annotation.with_utrs.bed)
+* [query_annotation.gtf](#query_annotation.gtf)
 * [query_genes.tsv](#query_genes.tsv)
 * [query_genes.bed](#query_genes.bed)
 * [processed_pseudogenes.bed](#processed_pseudogenes.bed)
@@ -42,16 +43,34 @@ Overview of TOGA2 results, including items discarded from the final output
 * [toga.table(.gz)](toga.table(.gz))
 * [summary.txt](#summary.txt)
 
+
+# Definitions
+A **projection** refers to a transcript of a reference gene that corresponds to a locus in the query genome. A projection is given as `transcriptIdl#chainId`, where chain Id refers to the identifier (a number) of the chain, which uniquely connects the reference locus to the specific query locus.
+
+Based on how TOGA2 classifies the transcript in the query locus, a projection can be **orthologous**, **paralogous** or a **processed pseudogene** (a reverse transcribed splice mRNA that was inserted in the query genome). 
+
+By default, each projection corresponds to a pair of a single reference transcript and a single alignment chain. In the rare case, a single transcript might have orthologous projections through multiple chains, each of which aligns different reference exons to different query loci. TOGA2 can restore the original query transcript by annotating different transcripts through respective chains; these transcripts are referred to as fragmented, and groups of adjacent exons annotated through a single chain are called fragments. In transcript-wise BED files (query_annotation.bed, query_annotation.with_utrs.bed), each fragment has its own BED entry and is named as  `transcriptIDl#chainID1,chainID2$fragmentID`.
+
+Query genes are inferred from the annotated projections as connected components of projection overlap graph. Simply put, two projections overlapping by at leas one coding sequence base on the same strand are attributed to the same query gene. Additional constraints ensure that orthologous, paralogous, and processed pseudogene projections do not merge into single genes.
+
+For more information on projection and gene naming, see [Query projection & gene notation](https://github.com/hillerlab/TOGA2/wiki/Query-projection-&-gene-notation) section.
+
 # Gene annotation
 
 ## query_annotations.bed
 
 The ultimate TOGA2 annotation output, containing all projections annotated by TOGA2 in [BED12](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) format. This file contains:
 
-* a final set of annotated orthologous projections, including those classified as Lost or Missing;
-* paralogous projections for transcripts which ended up without predicted orthologs in the query;
-* (if `--annotate_processed_pseudogenes` flag was set:) processed pseudogene projections with loss status of Intact or Fully Intact 
+It includes three types of projections.
 
+* Orthologous projections. Note that those include not functionally intact projections, but also those classified as lost or missing. 
+* Paralogous projections (PGs). If TOGA2 does not classify any projections for a given transcript as orthologous, it uses paralogous projections chains for annotation. These projections are discarded if they overlap orthologous predictions from different transcript; if such projection survives to the end of the pipeline, TOGA2 assumes that the query locus contains a coding gene that it fails to assign orthology relation to, and includes it into the final annotation. Paralogous projections are labeled as `transcriptID#chainID#paralog` (grep for “#paralog” can be used to extract or exclude these projections).
+* Retrogene candidates, or processed pseudogenes with an intact open reading frame. Retrogene candidates are labeled as `transcriptID#chainID#retro` (grep for “#retro” can be used to extract or exclude these projections).  
+>[!NOTE]
+>Retrogene projections appear in the top level annotation files <u>only</u> if `--annotate_processed_pseudogenes` flag was set
+In addition, multiple fragments of fragmented orthologous projections (see above) are listed as separate BED entries, with each fragment bearing a number ID prepended with dollar sign (‘$’): transcriptIDl#chainID1,chainID2$fragmentID.
+
+A sample line from `query_annotation.bed` looks like:
 ```
 chr4	120267916	120287252	NM_001291281.3#FOXO6#5	0	-	120267916	120287252	0,0,100	3	475,593,414,	0,673,18922,
 ```
@@ -72,7 +91,7 @@ chr4	120267916	120287252	NM_001291281.3#FOXO6#5	0	-	120267916	120287252	0,0,100	
 * `blockSizes`: exon sizes, listed from 5’ to 3’ (`475,593,414`);
 * `blockStarts`: relative start positions of exons, listed from 5’ to 3’ (`0,673,18922,`). Position 0 corresponds to `chromStart`
 
-For all projections that reached the CESAR alignment step and all exons aligned by CESAR, see `meta/query_annotation.with_discarded_exons.bed`.
+For each bed record, we list all exons that are passed the annotation quality filters. Exon candidates that did not pass these filters and are then classified as missing or deleted and are not included in these bed records. For original transcript BED file, including discarded exons and projections, see `meta/query_annotation.with_discarded_exons.bed`. 
 
 ## query_annotation.with_utrs.bed
 
@@ -85,21 +104,46 @@ Field specification is the same as in `query_annotation.bed`. Important differen
 * `blockCount` contains the total number of exons, including both protein-coding and untranslated ones. Exon containing both coding and untranslated sequence are counted once;
 * `blockSizes` and `blockStarts` contain sizes and relative start positions for both coding and untranslated exons. xon containing both coding and untranslated sequence are counted once.
 
+## query_annotation.gtf(.gz)
+Same as query_annotation.with_utrs.bed, but in [gtf format](https://github.com/The-Sequence-Ontology/Specifications/blob/master/gvf.md). Compressed into gzip format by default. By default, corresponds to `query_anottation.with_utrs.bed` file contents; if the `--no_utr_annotation` flag was set, corresponds to `query_annotation.bed` instead.
+
+```
+#provider: bed2gtf
+#version: 1.9.3
+#contact: https://github.com/alejandrogzi/bed2gtf
+#date: 2025-11-14
+chr1	bed2gtf	gene	3199821	3671794	.	-	.	gene_id "ENSG00000206579";
+chr1	bed2gtf	transcript	3199821	3671794	.	-	.	gene_id "ENSG00000206579"; transcript_id "ENST00000327381.7#XKR4#143";
+chr1	bed2gtf	exon	3199821	3216968	.	-	.	gene_id "ENSG00000206579"; transcript_id "ENST00000327381.7#XKR4#143"; exon_number "3"; exon_id "ENST00000327381.7#XKR4#143.3";
+chr1	bed2gtf	stop_codon	3216022	3216024	.	-	0	gene_id "ENSG00000206579"; transcript_id "ENST00000327381.7#XKR4#143"; exon_number "3"; exon_id "ENST00000327381.7#XKR4#143.3";
+chr1	bed2gtf	CDS	3216025	3216968	.	-	2	gene_id "ENSG00000206579"; transcript_id "ENST00000327381.7#XKR4#143"; exon_number "3"; exon_id "ENST00000327381.7#XKR4#143.3";
+chr1	bed2gtf	exon	3421702	3421901	.	-	.	gene_id "ENSG00000206579"; transcript_id "ENST00000327381.7#XKR4#143"; exon_number "2"; exon_id "ENST00000327381.7#XKR4#143.2";
+```
+
 ## query_genes.tsv
 
-Tab-separated list of all orthologous projections that are assigned to a query gene. The list is always given as pairs of:
+List of genes inferred from orthologs, paralogs, and retrogene candidates that TOGA2 annotated. The file is a tab-separated list of all orthologous projections that are assigned to a query gene or retrogene candidate. The list is always given as pairs of: 
+
 * `query_gene`: name of query gene/locus
 * `projection`: projection identifier for a transcript annotated by TOGA2 in this locus
+
+Each gene is named after the gene(s) isoforms of which were used for projection annotation in this locus. For intact orthologous genes, only the intact projections are accounted for when naming the gene. Other types of genes get the following name prefixes:
+
+* inactivated orthologous genes get either `missing_` or `lost_` prefix depending on the highest projection loss status in this locus;
+* paralogous projection genes are marked by the `paralog_` prefix.
+* retrogenes are marked by the gene name prefix `retro_`. 
 
 ```
 query_gene	projection
 ENSG00000206579	ENST00000327381.7#XKR4#143
-ENSG00000104237	ENST00000220676.2#RP1#143
 ENSG00000104237	ENST00000636932.1#RP1#143
-reg_2	ENST00000398004.4#SLC35E3#35324
+ENSG00000104237	ENST00000220676.2#RP1#143
+lost_XM_041680557	XM_041680557.1#LOC100129098#143
+missing_ENSG00000168116	ENST00000545356.5#KIAA1586#82294
+paralog_XM_011546186	XM_011546186.2#LOC124900597#183625#paralog
+retro_ENSG00000029993	ENST00000325307.12#HMGB3#13785#retro
 ```
-Note that this file represents gene-projection in ‘long data’ format: f multiple projections correspond to a single query gene, each of these gets a separate line in the file.
-Query genes are named after their orthologs in the reference. Loci that do not have an established ortholog (having only Lost/Missing projections assigned to them) are named in the `reg_${id_number}` format. See [Query gene naming in TOGA2]() for more logic behind query gene names.
+Note that this file represents gene-projection in ‘long data’ format: if multiple projections correspond to a single query gene, each of these gets a separate line in the file.
 
 ## query_genes.bed
 
@@ -107,7 +151,10 @@ Query genes are named after their orthologs in the reference. Loci that do not h
 ```
 chr1	3216021	3671348	ENSG00000206579	0	-
 chr1	4120003	4352825	ENSG00000104237	0	-
-chr1	3531794	3532739	reg_2	0	+
+chr1	4479065	4479462	lost_XM_041680557	0	+
+chr1	33805338	33814358	missing_ENSG00000168116	0	-
+chr1	12120804	12120959	paralog_XM_011546186	0	-
+chr1	4880048	4880651	retro_ENSG00000029993	0	-
 ```
 
 ## processed_pseudogenes.bed
@@ -316,8 +363,32 @@ An extensive table of all transcripts/projections rejected at any point of TOGA2
 * `rejection_reason`: a verbose explanation for the reasons behind rejecting the entity;
 * `rej_id`: a concise rejection reason identifier;
 * `loss_status`: loss status inferred for the entity at the moment of rejection
-For breakdown on rejection reasons, see 
-[Item rejection]() 
+For breakdown on rejection reasons, see  [Item rejection]().
+
+## toga.table(.gz)
+
+A summary table of TOGA2 results organised by reference genes. Produced by [Postoga](https://github.com/alejandrogzi/postoga) at the end of the TOGA2 pipeline.
+```
+reference_gene	reference_transcript	query_gene	query_transcript	orthology_class	orthology_status	orthology_score
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#105			-1.0
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#14	one2one	FI	0.9964783787727356
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#377721			0.006400051061064
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#570427			0.004794746171683
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#634695			-2.0
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#667714			-2.0
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#725504			-2.0
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#835			0.0457435399293899
+ENSG00000004059	ENST00000000233.10#ARF5	ENSG00000004059	ENST00000000233.10#ARF5#898315			-2.0
+```
+
+Columns are:
+* `reference_gene`: name of the reference gene (`ENSG00000004059`);
+* `reference_transcript`: name of the reference transcript corresponding to the gene from column 1 (`ENST00000000233.10#ARF5`);
+* `query_gene`: name of the query gene (`ENSG00000004059`);
+* `query_transcript`: name of the query transcript (projection) corresponding to the gene form column 3 (`ENST00000000233.10#ARF5#14`);
+* `orthology_class`: orthology status of the reference gene from column 1 (`one2one`);
+* `orthology_status` (sic): loss status of the projection from column 4 (`FI`);
+* `orthology_score`: orthology probability for the projection from column 4 (`0.9964783787727356`);
 
 ## summary.txt
 
