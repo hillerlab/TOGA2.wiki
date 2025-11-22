@@ -22,7 +22,7 @@ To facilitate user experience, most of the pages have short introduction section
 * [Installation](https://github.com/hillerlab/TOGA2/wiki/Installation)
 * [Input files](https://github.com/hillerlab/TOGA2/wiki/Input-files)
 * [Pipeline description]()
-    * [Orthology prediction]()
+    * [Orthology prediction](https://github.com/hillerlab/TOGA2/wiki/Orthology-prediction)
     * [Exon classification]()
     * [Inactivating mutations]()
     * [Query gene inference]()
