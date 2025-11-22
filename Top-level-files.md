@@ -262,6 +262,9 @@ Loss statuses for projections in the query are imported from meta/transcript_met
 >[!NOTE]
 > If `--isoforms` file is not provided, GENE-level entries do not appear in the file
 
+>[!IMPORTANT]
+>Processed pseudogene projections are ignored for transcript- and gene-level classifications. Likewise, paralogous projections beget only ParaloGous Projection loss status at the transcript- and gene level. However, at the level of  projections, `loss_summary.tsv` lists the intactness classification (*FI*, *I*, *PI*, *UL*, or *PG*/*PP* for lower categories) of these projections, as this informs about the status of the reading frame of the annotation at this query locus. However, when considering the transcript and gene classification, the annotated transcripts and genes in a query locus where we only have PGs, get the *PG* status.
+
 For gene loss classification procedure and available loss classes, consult the 
 [Loss status classification]()  page
 
