@@ -10,6 +10,12 @@
 
 ### Inactivating mutation
 
+### Isoform
+Same as Transcript [2]; a distinct type of transcripts encoded by a given gene.
+
+### Isoform file
+A two-column file containing gene-to-transcripts mapping. Each line corresponds to a single gene-transcript pair (the so-called ‘long data’ format). Generally, the term refers to gene-transcript mapping for the reference genome assembly, provided to TOGA2 with `--isoform_file` argument. A counterpart for the resulting query annotation is `query_genes.tsv` file. 
+
 ### Loss status
 
 ### Masked mutation
@@ -46,5 +52,5 @@ The direct successor of TOGA(1), hosted in this repository.
 
 ### Transcript
 1. (Generally) A single RNA molecule produced during the transcription process, or
-2. (TOGA2 terminology) Same as transcript isoform: a unique type of transcripts encoded in a certain gene, or
+2. (TOGA2 terminology) Same as transcript isoform: a distinct type of transcripts encoded by a given gene, or
 3. (TOGA2 terminology) reference transcript isoform; query transcripts are usually referred to as projections
