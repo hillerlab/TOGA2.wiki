@@ -40,7 +40,7 @@ Full sequences for annotated transcripts
 Overview of TOGA2 results, including items discarded from the final output
 
 * [rejected_items.tsv](#rejected_items.tsv)
-* [toga.table(.gz)](toga.table(.gz))
+* [toga.table(.gz)](#toga.table(.gz))
 * [summary.txt](#summary.txt)
 
 
