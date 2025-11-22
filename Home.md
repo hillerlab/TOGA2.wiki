@@ -38,6 +38,6 @@ To facilitate user experience, most of the pages have short introduction section
     * [ucsc_browser_files](https://github.com/hillerlab/TOGA2/wiki/ucsc_browser_files)
 * [Interpreting TOGA2 results]()
     * [Query projection & gene notation](https://github.com/hillerlab/TOGA2/wiki/Query-projection-&-gene-notation)
-    * [Rejection reasons]()
+    * [Rejection reasons](https://github.com/hillerlab/TOGA2/wiki/Rejection-reasons)
 * [Logging & troubleshooting](https://github.com/hillerlab/TOGA2/wiki/Logging-&-troubleshooting)
 * [Glossary](https://github.com/hillerlab/TOGA2/wiki/Glossary)
