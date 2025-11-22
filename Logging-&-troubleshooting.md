@@ -86,6 +86,8 @@ While the exact error has not been reported here, you can still infer that execu
 # Inspecting TOGA2 results
 
 ## Runtime sanity checks
+>[!NOTE]
+>To be expanded
 
 ## `summary.txt`
 >[!NOTE]
@@ -96,6 +98,8 @@ While the exact error has not been reported here, you can still infer that execu
 >To be expanded
 
 # Restarting TOGA2 runs
+>[!NOTE]
+>To be expanded
 
 # Setting e-mail notifications
 
