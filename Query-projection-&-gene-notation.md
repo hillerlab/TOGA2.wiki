@@ -204,7 +204,7 @@ To separate them from the intact query genes, genes inferred from the inactivate
 * if at leas one projection annotated in the locus has loss status other than Missing, the gene gets the `lost_` prefix. 
 
 >[!NOTE]
->By default, TOGA2 considers the following loss categories as functionally intact: *Fully Intact* (*FI*), *Intact* (*I*), *Partially Intact* (*PI*), and *Uncertain Loss* (*UL*). This means that the only other non-functional loss category apart from *Missing* is *Lost* (*L(). This list expands appropriately if more stringent loss prerequisites for functional intactness are set with the `--acceptes_loss_symbols` flag.
+>By default, TOGA2 considers the following loss categories as functionally intact: *Fully Intact* (*FI*), *Intact* (*I*), *Partially Intact* (*PI*), and *Uncertain Loss* (*UL*). This means that the only other non-functional loss category apart from *Missing* is *Lost* (*L(). This list expands appropriately if more stringent loss prerequisites for functional intactness are set with the `--accepted_loss_symbols` flag.
 
 To prevent duplicate names for lost copies of the same ortholog, each occurrence of each query gene is followed by a numeric ID separated by underscore (e.g., `lost_ENSG00000115756_5`).  
 
