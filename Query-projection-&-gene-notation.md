@@ -231,8 +231,7 @@ chr1	12120804	12120959	paralog_XM_011546186	0	-
 
 ### Retrogenes
 
-Genes inferred from retrogene projections get the `retro_` prefix. Note that retrogenes here imply processed pseudogene projections with loss status of *Fully Intact* (*FI*) or *Intact* (*I*); processed pseudogenes with other loss statuses do not participate in gene inference.
-
+Retrogene candidates get the retro_ prefix. Note that retrogenes here imply processed pseudogene projections with loss status of *Fully Intact* (*FI*) or *Intact* (*I*); processed pseudogenes with other loss statuses are not considered in the gene inference and are annotated in the `processed_pseudogenes.bed` file instead.
 `query_genes.tsv`:
 ```
 retro_ENSG00000029993	ENST00000325307.12#HMGB3#13785#retro
