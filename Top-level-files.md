@@ -127,11 +127,13 @@ List of genes inferred from orthologs, paralogs, and retrogene candidates that T
 * `query_gene`: name of query gene/locus
 * `projection`: projection identifier for a transcript annotated by TOGA2 in this locus
 
-Each gene is named after the gene(s) isoforms of which were used for projection annotation in this locus. For intact orthologous genes, only the intact projections are accounted for when naming the gene. Other types of genes get the following name prefixes:
+Each gene is named after the gene(s) isoforms of which were used for projection annotation in this locus. For intact orthologous genes, only the intact projections are accounted for when naming the gene.
 
-* inactivated orthologous genes get either `missing_` or `lost_` prefix depending on the highest projection loss status in this locus;
-* paralogous projection genes are marked by the `paralog_` prefix.
-* retrogenes are marked by the gene name prefix `retro_`. 
+Inactivated orthologous genes get either `missing_` or `lost_` prefix depending on the highest projection loss status in this locus.
+
+Paralogous projection that reached the final steps of TOGA2 pipeline are guaranteed not to overlap orthologous predictions, being the only source of coding gene presence in the query locus. Each paralogous projection or a group of overlapping paralogous projections form a a gene marked by the `paralog_` prefix.
+
+Retrogenes originate via reverse transcription of a mature messenger RNA and still contain an intact reading frame. If expressed, retrogenes are candidates for novel coding genes, which is why TOGA2 includes them in this file (and in the `query_annotation*` above). Retrogenes are marked by the gene name prefix `retro_`. 
 
 ```
 query_gene	projection
