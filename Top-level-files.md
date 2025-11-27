@@ -6,7 +6,7 @@ The detailed information on each file goes below.
 Data on transcripts and genes annotated in the query assembly
 * [query_annotation.bed](#query_annotationsbed)
 * [query_annotation.with_utrs.bed](#query_annotationwith_utrsbed)
-* [query_annotation.gtf](#query_annotationgtf)
+* [query_annotation.gtf(.gz)](#query_annotationgtfgz)
 * [query_genes.tsv](#query_genestsv)
 * [query_genes.bed](#query_genesbed)
 * [processed_pseudogenes.bed](#processed_pseudogenesbed)
