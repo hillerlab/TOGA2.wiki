@@ -1,5 +1,5 @@
 # Contents
-The detailed information on each file goes below.
+The detailed information on each file is given below.
 
 ## Gene annotation
 
@@ -46,11 +46,11 @@ Overview of TOGA2 results, including items discarded from the final output
 
 
 # Definitions
-A **projection** refers to a transcript of a reference gene that corresponds to a locus in the query genome. A projection is given as `transcriptIdl#chainId`, where chain Id refers to the identifier (a number) of the chain, which uniquely connects the reference locus to the specific query locus.
+A **projection** refers to a transcript of a reference gene that corresponds to a locus in the query genome. If you attached the gene symbol or identifiers to the transcript identifiers (`transcriptID#geneID`, which is recommended), a projection is given as `transcriptID#geneID#chainID`, where chain ID refers to the identifier (a number) of the chain, which uniquely connects the reference locus to the specific query locus. If transcript identifiers do not contain the gene identifier (no #geneID in its name), the projection is given as `transcriptID#chainID`.
 
-Based on how TOGA2 classifies the transcript in the query locus, a projection can be **orthologous**, **paralogous** or a **processed pseudogene** (a reverse transcribed splice mRNA that was inserted in the query genome). 
+Based on how TOGA2 classifies the transcript in the query locus, a projection can be **orthologous**, **paralogous** or a **processed pseudogene**, a reverse transcribed splice mRNA that was inserted in the query genome. 
 
-By default, each projection corresponds to a pair of a single reference transcript and a single alignment chain. In case of fragmented genome assemblies, where a gene is split across several scaffolds, a single transcript can have multiple orthologous projections through multiple chains, each of which aligns different reference exons to different query loci (the different scaffolds containing parts of the orthologous gene). Such cases can also arise due to alignment chain artifacts. In both cases, TOGA2 can restore the full query transcript by joining the orthologous fragments. In transcript-wise BED files (query_annotation.bed, query_annotation.with_utrs.bed), each fragment has its own BED entry and is named as  `transcriptIDl#chainID1,chainID2$fragmentID`.
+By default, each projection corresponds to a pair of a single reference transcript and a single alignment chain. In case of fragmented genome assemblies, where a gene is split across several scaffolds, a single transcript can have multiple orthologous projections through multiple chains, each of which aligns different reference exons to different query loci (the different scaffolds containing parts of the orthologous gene). Such cases can also arise due to alignment chain artifacts. In both cases, TOGA2 can restore the full query transcript by joining the orthologous fragments. In transcript-wise BED files (query_annotation.bed, query_annotation.with_utrs.bed), each fragment has its own BED entry and is named as  `transcriptID#geneID#chainID1,chainID2$fragmentID`.
 
 Query genes are inferred from the annotated projections as connected components of projection overlap graph. Simply put, two projections overlapping by at leas one coding sequence base on the same strand are attributed to the same query gene. Additional constraints ensure that orthologous, paralogous, and processed pseudogene projections do not merge into single genes.
 
@@ -65,8 +65,8 @@ The ultimate TOGA2 annotation output, containing all projections annotated by TO
 It includes three types of projections.
 
 * Orthologous projections. Note that those include not functionally intact projections, but also those classified as lost or missing. 
-* Paralogous projections (PGs). If TOGA2 does not classify any projections for a given transcript as orthologous, it uses paralogous projections chains for annotation. These projections are discarded if they overlap orthologous predictions from different transcript; if such projection survives to the end of the pipeline, TOGA2 assumes that the query locus contains a coding gene that it fails to assign orthology relation to, and includes it into the final annotation. Paralogous projections are labeled as `transcriptID#chainID#paralog` (grep for “#paralog” can be used to extract or exclude these projections).
-* Retrogene candidates, or processed pseudogenes with an intact open reading frame. Retrogene candidates are labeled as `transcriptID#chainID#retro` (grep for “#retro” can be used to extract or exclude these projections).  
+* Paralogous projections (PGs). If TOGA2 does not classify any projections for a given transcript as orthologous, it uses paralogous projections chains for annotation. These projections are discarded if they overlap orthologous predictions from different transcript; if such projection survives to the end of the pipeline, TOGA2 assumes that the query locus contains a coding gene that it fails to assign orthology relation to, and includes it into the final annotation. Paralogous projections are labeled as `transcriptID#geneID#chainID#paralog` (grep for “#paralog” can be used to extract or exclude these projections).
+* Retrogene candidates, or processed pseudogenes with an intact open reading frame. Retrogene candidates are labeled as `transcriptID#geneID#chainID#retro` (grep for “#retro” can be used to extract or exclude these projections).  
 >[!NOTE]
 >Retrogene projections appear in the top level annotation files <u>only</u> if `--annotate_processed_pseudogenes` flag was set
 In addition, multiple fragments of fragmented orthologous projections (see above) are listed as separate BED entries, with each fragment bearing a number ID prepended with dollar sign (‘$’): transcriptIDl#chainID1,chainID2$fragmentID.
@@ -80,7 +80,6 @@ chr4	120267916	120287252	NM_001291281.3#FOXO6#5	0	-	120267916	120287252	0,0,100	
 * `chromStart`: start of the annotated item in the query (`120267916`);
 * `chromEnd`: end of the annotated item in the query (`120287252`);
 * `name`: projection name in TOGA2 notation (input_transcript#chain_number(s)) (`NM_001291281.3#FOXO6#5`)
-    * Fragmented projections bear chain numbers for all annotated fragments as a comma-separated list, e.g. `ENST00000369354.7#PDE4DIP#528,345`
     * Intact processed pseudogenes/retrogenes are designated with “#retro” postfix, e.g. NM_001354845.2#CCNB1#26913#retro
 * `score`: set to `0` in the output BED files;
 * `thickStart`: start of the annotated coding sequence in the projection (`120267916`);
@@ -188,7 +187,7 @@ Contains the following three columns:
 
 * `transcript`: reference transcript name (ENST00000249284.3#TAS2R16);
 * `chain`: chain identifier (510467);
-* `pred`: orthology probability according to the classifier (0.003924538381397724). Special values are reserved for programmatically defined projection classes, where the classifier results cannot be applied:
+* `pred`: orthology probability according to the classifier (`0.003924538381397724`). Special values are reserved for programmatically defined projection classes, where the classifier results cannot be applied:
     * -1.0 - for spanning chains
     * -2.0 - for processed pseudogenes
 
@@ -220,7 +219,8 @@ Orthology relationship classes correspond to TOGA1 categories:
 
 Tab-separated table containing data on all identified mutations. This file is similar to  inact_mut_check.tsv from TOGA1; however, its format was restructured and features referring to projections are now listed in `meta/transcript_meta.tsv`
 
-For the sake of consistency with TOGA1, this file contains data on all tracked mutations, including those not treated as inactivating (start/stop codon losses, U12/non-canonical U2 splice sites, compensated frameshifts, and intron gains). Consult 
+>[!NOTE]
+>For the sake of consistency with TOGA1, this file contains data on all tracked mutations, including those not treated as inactivating (start/stop codon losses, U12/non-canonical U2 splice sites, compensated frameshifts, and intron gains). Consult 
 [Inactivating mutations]() for more information on mutation types and their impact on loss status classification.
 
 ```
@@ -261,12 +261,11 @@ Columns in the file are:
 * `entry`: entity’s ID;
 * `status`: entity’s loss status
 
-Loss statuses for projections in the query are imported from meta/transcript_meta.tsv. At the transcript level, the classification is inferred by considering all orthologous projections of the respective transcript in the query and the ranking below. Similarly, if `--isoforms` file is provided, the classification of the gene is inferred by considering all its transcripts (isoforms).
->[!NOTE]
-> If `--isoforms` file is not provided, GENE-level entries do not appear in the file
+Loss statuses for projections in the query are imported from meta/transcript_meta.tsv. At the transcript level, the classification is inferred by considering all orthologous projections of the respective transcript in the query and the ranking below. Similarly, if `--isoform_file` argument is provided (recommended), the classification of the gene is inferred by considering all its transcripts (isoforms), otherwise  `GENE`-level entries do not appear in the file.
 
 >[!IMPORTANT]
->Processed pseudogene projections are ignored for transcript- and gene-level classifications. Likewise, paralogous projections beget only ParaloGous Projection loss status at the transcript- and gene level. However, at the level of  projections, `loss_summary.tsv` lists the intactness classification (*FI*, *I*, *PI*, *UL*, or *PG*/*PP* for lower categories) of these projections, as this informs about the status of the reading frame of the annotation at this query locus. However, when considering the transcript and gene classification, the annotated transcripts and genes in a query locus where we only have PGs, get the *PG* status.
+>At the level of projections, `loss_summary.tsv` lists the reading frame intactness classification (*FI*, *I*, *PI*, *UL*, *L*, *M*) of all projections, as this informs about the projection's reading frame status at the query locus and also determines their color code in the genome browser visualisation. This also holds for ParaloGous projections and processed pseudogene projections with one exception: if a PG or processed pseudogene projection is classified as *Lost* or *Missing*, its status will be *PG* or *PP*, respectively. 
+At the level of transcripts or genes, transcripts/genes inferred from ParaloGous or  projections (in both cases no ortholog is found in the query locus), get the *PG* status. Processed pseudogenes/retrogenes are ignored towards transcript/gene loss status inference.
 
 For gene loss classification procedure and available loss classes, consult the 
 [Loss status classification]()  page
@@ -340,7 +339,7 @@ A multi-FASTA file containing annotated query transcripts (coding sequences only
 >ENST00000315273.4#ASAP2#4707
 ATGCCAGAACAGATCTCCGTGTCGGAATTCATAGCCGAGACCCTTGAGGACTACAAGGCGCCCACGGCCTATAGCTTCACCACGCGCACGGCCCAGTGCCGGGACACCATGTCGGCCATCGAGGAGGCCTTGGAGAAAATACTTAGTCTTACAACTCTCACGGGCGACGGCTTCAAGTTCCAATTTTTTGATGCCATTGTAAGTATGGGTGATCTACACAATAAATTGATTGACAAGAATTATAATGACTATAAAGAGACTTGCCAAGATTGAAGAATTCGAATCAATCCACACTTATCTCCTTGTACTAAGGTCAAATCTAAGTGGATCAAGGAACTTCATATAAAACCAGAGACACTGAAACTTATAGAGGAGAAAGTGGGGAAAAGCCTTGAAGATATGGGCACAGGGGAAAAATTCCTGAACAGAACAGCAATGGCTTGTGCTGTCTATGAAGTGCAGTGTGGGTATCCTGTACTTATGGTTATTATTCACTTTTTAGCACCACTCCAGCCATCTTTTAACAGAGCTACACTTGGGAAAACCATCATATTAAAAGACATTGTCAAAGTTCAAGAAGAAATGAAAGGTAATTTTCACGAGGGCCAAGATGCTCAGATTAAAAAATATTTTATGTTTGAGTCAATGCAGGGTTCTGGGCAGCCCCAGAGCAGCTTAGGACAGGTCAGGAAATTGAGGCTGAGAGGTAAGAAGAACCCTATCTCACTGGTTAGCTGTGTGTTGTCCCACTCAGAAGAGGTGGCTGAGCCATGTGAGACAGCTTACCACTCACTGGAGGCTTTCTGTAGGGCTCCTACCCTGCCCACAGAGGGCCTGGAGGCCCTTAAGGACACCAGACAGAACATTTCAGACCAGATGATTTATTCTATGATCCCAGCTGACTTTGTGAGGATGAAGAAGATGGACAACTGGCCAGCAAGTAACAGTGGGAGAATCAGTCCCAAGAGTTTCTCAAGACACACTGAGATAGGTGCTCAGTGCTCTCACCTTCTGTCTGTCTGTCTGTCTACCAGGCTGGCCTTGATCTCAGAAATCTGCCTGCCTCTGCCTCCCAAAGGCATTTCTTTTAAGTATATCGACGTTATTTTTTATTTATCTATTTTTAACTTGTCTGCAAAACATAAGGAAGCTGTTCAAGCCAGGGAATCAAGCCAGCAAAACAAAGATACATTAAGCAGGGAGAGGAGACTCAACCTCAGAGTTCTGGTGTGACAGCCATGAGAAGCAGCAGTACATGTTATCCAGCTCAATCAGAAAAAATCCTTTATGTGAAGGAAATGATATCCACATGGAGGAGGGGTTTCTTCCCCACCCCACCTCATCCAATCAGAATTCACACATGCTCCAGGCACAAGCTTAGGTCATTCACAGATAGGCTGACAGGTCTGGATCACGAGGAACTGTCCAGCCTGGCAGGCAGCCCACACATGCAGCCTCACTATGTGAAAAGTCACACTCTAGAAGGTTCTAGGTCCCTGTGTAGAAAGTGCCTGCCAATGTCTGCAGCACTGGCTTTTGTCAGAGACCATCCCTTGAGAAAGCAAGCCCTTCACAATCTCCCTAGGCAGGACTCTAACCCATTCTCCAAGACGATGTCCCTCCCTGCTGCCCCCATGCACCAAGATCTTAGTGCTGTCAAATCTAAGTGGATCAAGGAACTTCACATAAAACCAGAGACACTGAAACTTATAGAGGAGAAAGTGATTTGGCACCCTCACACAGACATACATACAAGAAAAACACCAATGCCTGTGAAATAA
 ```
-Headers contain projection names in TOGA2 format: `transcriptId#chainId(s)`. “#paralog”/“#retro” prefixes are added where necessary. Fragmented projections are represented by a single sequence and do not have fragment identifier (`${num}`) in their names.
+Headers contain projection names in TOGA2 format: `transcriptId#chainId(s)`. “#paralog”/“#retro” prefixes are added where necessary. Fragmented projections are represented by a single sequence and do not have fragment identifier (`$fragmentID`) in their names.
 
 ## protein.fa(.gz)
 Aggregated pairwise amino acid sequence alignments for annotated projections. Compressed into gzip format by default. Stop codons, including nonsense mutations, are represented by asterisk symbols (‘*’). Amino acids affected by frameshift-containing codons are represented with an ‘X’ amino acid. 
@@ -348,12 +347,12 @@ Aggregated pairwise amino acid sequence alignments for annotated projections. Co
 >ENST00000392552.7#GPR155#6
 MDSYFSAKNSTLAGDMNATWPASHGFNATGDPPSMSITRLFPALLECFGIVLCGYIAGRANIITSTQAKGLGNFVSRFALPALLFKNMVVLNFSNVDWAFLYSVLIGKASVFFIVCVLTLLVASPESRFSKAGLFPIFATQSNDFALGYPIVEALYQSTYPEYLQYIYLVAPISLMMLNPIGFIFCEIQKSKDTQNASQNKAKIVGLGFLRVLQNPIVFMVFVGIAFNFILDKKIPVYMENFLDGLANSFSGSALFYLGLTMVGKIRRLKKSAFVVLTLLITAKLLVLPLLCREMVELLDKGDSVVNHTSLSNYAFLYGVFPVAPGVAIFATQFNMEVEIITSGMVISTFVSAPIMYVSAWLLTFPTMDAKPLAYAIQNVSFDISIISLVSLIWSLSILLLSKKYKQLPHMLTANLLIAQTIVCAGMMIWNFVKEKNFVGQILVFVLLYSSLYSTYLWTGLLAVSLFLLKKRESVQLPVGIIIISGWGIPALLVGVLLITGKHNGDSIDSAFFYGKEQMITTAVTLFCSILIAGVSLMCMNRTTQAGHYEGFGQSQNHKPVEPGSTAFEENPAPTNEPELFPSSIPETSCCSCSLGNGELRCPSIEPVTNSSASGPMPSSFEKTDHCVSRCDSQSCILAQEEEQYLQSGDPQLTRHVLLCLLLIIGLFANLSSCLWWLFNHETGRLYVELQFFCAVFNFGQGFISFGIFGLDKHLIILPFKRRLEFLWNNKEAAADRESPVSEEIKMTCQQFVHYHRDLCIRNIVRERRCGAKTSAGTFCGCDLVNWLIEVGLASDRGEAVIYGDRLVQGGVIQHITNEYEFRDEYLFYRFLQKSPEQSPPARTLRDHQEESYKEIGHSSPPSVSPKT*
 ```
-Headers contain projection names in TOGA2 format: `transcriptId#chainId(s)`. “#paralog”/“#retro” prefixes are added where necessary. Fragmented projections are represented by a single sequence and do not have fragment identifier (`${num}`) in their names.
+Headers contain projection names in TOGA2 format: `transcriptID#geneID#chainID(s)`. “#paralog”/“#retro” prefixes are added where necessary. Fragmented projections are represented by a single sequence and do not have fragment identifiers (`$fragmentID`) in their names.
 
 ## exon_seqs.2bit
-Compressed and indexed file in UCSC 2bit format that contains all query transcript sequences.
+Compressed and indexed file in UCSC 2bit format that contains all query transcript sequences. Used as input for multiple sequence alignment (`sequence-alignment`) mode.
 
-Fasta headers are query projection identifiers. In the sequence line, all coding nucleotides are  uppercase, with lowercase `n` symbols being used to delimit individual exon sequences. If two or more n symbols follow each other, the respective exon(s) were not aligned or were classified as missing/deleted by TOGA2.
+Fasta headers are query projection identifiers. In the sequence line, all coding nucleotides are  uppercase, with lowercase `n` symbols being used to delimit individual exon sequences. If two or more `n` symbols follow each other, the respective exon(s) were not aligned or were classified as missing/deleted by TOGA2.
 
 Note that this is not aligned sequence; hence, there are no deletion symbols in this file. 
 ```
@@ -363,7 +362,7 @@ CTCCTTCCAGTTnCAGGCTCAGTACTTCACGGGGTGTGGAAATGnACATC
 ATGGCACAATCTTACCGTGAATACCATGTTCATTAAAAAGAAAGCAAAAT
 ...
 ```
->[!WARNING]
+>[!IMPORTANT]
 > This file is heavily optimised for downstream analysis. Do not use it for exon nucleotide sequence extraction unless you have reasons to do so and you know what you’re doing.
 
 # Information about the TOGA2 run
@@ -377,7 +376,7 @@ An extensive table of all transcripts/projections rejected at any point of TOGA2
 * `rejection_reason`: a verbose explanation for the reasons behind rejecting the entity;
 * `rej_id`: a concise rejection reason identifier;
 * `loss_status`: loss status inferred for the entity at the moment of rejection
-For breakdown on rejection reasons, see  [Item rejection]().
+For breakdown on rejection reasons, see  [Rejection reasons](https://github.com/hillerlab/TOGA2/wiki/Rejection-reasons) section.
 
 ## toga.table(.gz)
 
@@ -401,7 +400,7 @@ Columns are:
 * `query_gene`: name of the query gene (`ENSG00000004059`);
 * `query_transcript`: name of the query transcript (projection) corresponding to the gene form column 3 (`ENST00000000233.10#ARF5#14`);
 * `orthology_class`: orthology status of the reference gene from column 1 (`one2one`);
-* `orthology_status` (sic): loss status of the projection from column 4 (`FI`);
+* `loss_status`: loss status of the projection from column 4 (`FI`);
 * `orthology_score`: orthology probability for the projection from column 4 (`0.9964783787727356`);
 
 ## summary.txt
