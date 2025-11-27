@@ -5,11 +5,11 @@ The detailed information on each file goes below.
 
 Data on transcripts and genes annotated in the query assembly
 * [query_annotation.bed](#query_annotationsbed)
-* [query_annotation.with_utrs.bed](#queryannotation.with_utrs.bed)
-* [query_annotation.gtf](#query_annotation.gtf)
-* [query_genes.tsv](#query_genes.tsv)
-* [query_genes.bed](#query_genes.bed)
-* [processed_pseudogenes.bed](#processed_pseudogenes.bed)
+* [query_annotation.with_utrs.bed](#query_annotationwith_utrsbed)
+* [query_annotation.gtf](#query_annotationgtf)
+* [query_genes.tsv](#query_genestsv)
+* [query_genes.bed](#query_genesbed)
+* [processed_pseudogenes.bed](#processed_pseudogenesbed)
 
 ## Orthology inference
 Files describing homology relationships between reference and query items, 
