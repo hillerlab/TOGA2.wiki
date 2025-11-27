@@ -1,3 +1,12 @@
+# How to read this page
+Each rejections status entry in this page has the following properties:
+* **Level**: Item category (projection, transcript, or gene) to which the rejection reason applies. Stated in the first column in `rejected_items.tsv`.
+* **Loss status**: Loss status corresponding to the rejection reason. Certain rejection reason do not affect the items’ loss status; for example, projections discarded past the `alignment` step and transcript discarded past the `loss_summary` step retain their defined statuses after rejection.
+* **Comment text**: A short comment stated in the fourth column of `rejected_items.tsv` corresponding to the rejection reason.
+* **Rejection step**: Pipeline step at which items can be rejected due to the stated reason.
+
+# Rejection reasons
+
 ### ALL_ORTHS_DISCARDED
 **Level**: PROJECTION  
 **Loss status**: Highest at the time of rejection  
@@ -42,7 +51,7 @@ Same as **EXCEEDS_MEMORY**, but the query locus also overlaps an assembly gap.
 
 ### EXCEEDS_SPACE:X
 **Level**: `PROJECTION`  
-**Loss status**: *L*
+**Loss status**: *L*. 
 **Comment text**: `No exons were aligned`  
 **Rejection step**: `preprocessing`  
 Rejection due to the orthologous space in the query being too long. Number X corresponds to the number of exons/exon groups for this projection which were discarded from the alignment step due to this reason.
@@ -56,8 +65,8 @@ Same as **EXCEEDS_SPACE**, but the query locus also overlaps an assembly gap.
 
 ### GENE_TREE_REJECTION
 **Level**: `TRANSCRIPT`  
-**Loss status**: Highest at the time of rejection. 
-**Comment text**: `Rejected after the gene resolution step`
+**Loss status**: Highest at the time of rejection.  
+**Comment text**: `Rejected after the gene resolution step`  
 **Rejection step**: `orthology`  
 Transcripts left without any orthologs in the query after gene tree-based orthology resolution step.
 
