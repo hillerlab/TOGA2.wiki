@@ -14,20 +14,20 @@ Data on transcripts and genes annotated in the query assembly
 ## Orthology inference
 Files describing homology relationships between reference and query items, 
 
-* [orthology_scores.tsv](#orthology_scores.tsv)
-* [orthology_classification.tsv](#orthology_classification.tsv)
+* [orthology_scores.tsv](#orthology_scorestsv)
+* [orthology_classification.tsv](#orthology_classificationtsv)
 
 ## Gene classification
 Data on functional conservation of annotated homologs, gene loss, and inactivating mutations in the query
 
-* [loss_summary.tsv](#loss_summary.tsv)
-* [inactivating_mutations.tsv](#inactivating_mutations.tsv)
+* [loss_summary.tsv](#loss_summarytsv)
+* [inactivating_mutations.tsv](#inactivating_mutationstsv)
 
 ## Alignments
 Alignments between reference transcripts and their annotated homologs in the query
 
-* [codon_aln.fa(.gz)](#codon_aln.fa(.gz))
-* [exon_aln.fa(.gz)](#exon_aln.fa(.gz))
+* [codon_aln.fa(.gz)](#codon_alnfa(gz))
+* [exon_aln.fa(.gz)](#exon_alnfa(gz))
 * [protein_aln.fa(.gz)](#protein_aln.fa(.gz))
 
 ## Annotated sequences
