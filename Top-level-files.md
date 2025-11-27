@@ -376,6 +376,7 @@ An extensive table of all transcripts/projections rejected at any point of TOGA2
 * `rejection_reason`: a verbose explanation for the reasons behind rejecting the entity;
 * `rej_id`: a concise rejection reason identifier;
 * `loss_status`: loss status inferred for the entity at the moment of rejection
+
 For breakdown on rejection reasons, see  [Rejection reasons](https://github.com/hillerlab/TOGA2/wiki/Rejection-reasons) section.
 
 ## toga.table(.gz)
