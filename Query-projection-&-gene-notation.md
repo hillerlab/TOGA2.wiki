@@ -1,21 +1,22 @@
-The elementary unit of TOGA annotation is a transcript isoform, internally referred to as ’transcript’ in the case of reference annotation and ‘projection’ in case of items annotated in the query.
+The elementary unit of a TOGA2 annotation is a transcript isoform, internally referred to as ’transcript’ in the case of reference annotation and ‘projection’ in case of transcripts annotated in the query.
 
-While the gene-to-isoform correspondence should ideally be known for the reference and provided as input to TOGA2, query genes are inferred by TOGA2 based on ‘same strand, coding exon overlap’, meaning all coding exons of all projections that overlap by at least 1 base will be considered to belong to 1 gene. 
+While the gene-to-isoform correspondence should ideally be known for the reference and provided as input to TOGA2, query genes are inferred by TOGA2 based on ‘same strand, coding exon overlap’, meaning all coding exons of all projections that overlap by at least 1 base on the same strand will be considered to belong to the same gene. 
 
 # Projection names
 
-Each projection is annotated based on a reference transcript and a chain containing its alignment to a locus in the query. As such, each projection gets a name which contains both its reference progenitor transcript and the projecting chain identifier, separated by a sharp symbol: transcriptId#chainId.
+A projection refers to a transcript of a reference gene that corresponds to a locus in the query genome. If you attached the gene symbol or identifier to the transcript identifier (`transcriptID#geneID`, which is recommended), TOGA2 will add the chain ID to create a projection name as `transcriptID#geneID#chainID`. 
 
-By default, a single projection corresponds to a single orthologous reference transcript and a single genome alignment chain. Violations from these prerequisites, however, do exist and are reflected in the respective projections’ names.
-* **Paralogous projections**. Reference transcripts that do not have a single orthologous prediction in the reference are annotated using paralogous transcript-chain pairs, if any available. Projections annotated this way, if the reach the final steps of the pipeline, are given the `paralog` postfix: `transcriptId#chainId#paralog`
+Most projections that provided in the final TOGA2 output correspond to a reference transcript and its orthologous query locus (inferred via the alignment chain). In the following special cases, TOGA2 will add another suffix to the projection name:
+
+* **Paralogous projections**. If TOGA2 does not classify any projections for a given transcript as orthologous, it can use paralogous projection chains for annotation. These projections are discarded if they overlap orthologous predictions from different transcript; if such projection survives to the end of the pipeline, TOGA2 assumes that the query locus contains a real coding gene that it fails to assign orthology relation to, and includes it into the final annotation. Paralogous projections are indicated by `#paralog` suffix: `transcriptID#geneID#chainID#paralog`
    ```
    chr2	176795719	176811274	NM_001165881.3#ZNF268#22652#paralog	0	+	176795719	176811274	255,160,120	4	31,127,61,2213,	0,11642,11975,13342,
    ```
-* **Retrogenes**. Retrogenes are a subclass of processed pseudogene projections with potential for encoding functional proteins. By default, TOGA2 returns processed pseudogene predictions as genomic intervals, with no thorough annotation. If `--annotate_processed_pseudogenes` flag is set, however, these projections are subjected to CESAR alignment, loss status classification, and gene inference. The bulk of these projections are stored in the `processed_pseudogenes.bed` file; candidates with *Fully Intact* or *Intact* loss status are further added to final annotation files (`query_annotation.bed`, `query_annotation.with_utrs.bed`, `query_genes.tsv/bed`, and UCSC BigBed files) with the `#retro` suffix added to their names: `transcriptId#chainId#retro`
+* **Retrogenes**. Retrogene candidates are processed pseudogenes that have an intact open reading frame and thus could encode for a functional protein (if the locus is transcribed). By default, TOGA2 annotates processed pseudogenes predictions (output file `processed_pseudogenes.bed`), but it will only test for an intact reading frame if the  `--annotate_processed_pseudogenes` flag is set. If this flag is set, CESAR alignment and loss status classification is performed, and retrogene candidates (processed pseudogenes classified as *Fully Intact* or *Intact*) are added to final annotation files (`query_annotation.bed`, `query_annotation.with_utrs.bed`, `query_genes.tsv/bed`, and UCSC BigBed files). Retrogene candidate projections are indicated with the `#retro` suffix: `transcriptID#geneID#chainID#retro`
    ```
    chr17	6131853	6132405	ENST00000331825.11#FTL#129374#retro	0	-	6131853	6132405	0,0,100	1	552,	0,
    ```
-* **Fragmented projections**. If a reference transcript has multiple incomplete orthologous predictions, TOGA2 annotates exons projected through each chain to produce a final, transcript-level annotation. Projections resulting from this procedure are referred to as fragmented projections and have multiple chain identifiers in their name separated by comma. Since fragments can be potentially annotated on different contigs (scaffolds, chromosomes, etc.) and different DNA strands, each fragment gets its own entry in the final BED and BigBed files. To tell the fragments apart, a numeric identifier is added to each fragment according to the order of exons annotated in these fragments, prepended by a dollar sign: `transcriptId#chainId1,chainId2$fragmentId`
+* **Fragmented projections**. In case of fragmented genome assemblies, where a gene is split across several scaffolds, or in case of chaining artifacts, a reference transcript can have multiple orthologous chains, each  aligning different reference exons to different query loci. Projections of such fragmented transcripts have multiple comma-separated chain identifiers in their name (instead of only a single chain identifier). Since fragments are often annotated on different scaffolds or different DNA strands, each fragment gets its own entry in the final BED and BigBed files. To make the name of each fragment unique, a numeric identifier is added to each fragment according to the order of exons annotated in these fragments, prepended by a dollar sign: `transcriptID#geneID#chainID1,chainID2$fragmentID`
    ```
     chr1	64691390	64691400	XM_011530210.3#DRICH1#239649,25163$1	0	+	64691390	64691400	130,130,130	1	10,	0, ## contains the first projection’s exon
     chr16	16864784	16912108	XM_011530210.3#DRICH1#239649,25163$2	0	-	16864784	16912108	130,130,130	3	188,33,28,	0,17450,47296, ## contains the last projection’s exon
@@ -31,7 +32,7 @@ By default, a single projection corresponds to a single orthologous reference tr
 >```
 
 >[!NOTE]
->Projection names are assigned at the `alignment`, meaning that a single `transcriptId#chainId` projection identifier corresponds to the same projection in all the `alignment` step output files (`query_annotation.bed`, `query_genes.tsv`, `nucleotide.fa(.gz)`, etc.). Note, however, that `#paralog` and `#retro` suffixes are double-checked and fixed at the `finalize` step. Certain files outside from the top output level (e.g., `meta/` directory contents) are not revised at the this step and therefore do not contain these suffixes. To check their data in the `meta/` files, strip the additional suffixes first:
+>Projection names are assigned at the `alignment`, meaning that a single `transcriptID#geneID#chainID` projection identifier corresponds to the same projection in all the `alignment` step output files (`query_annotation.bed`, `query_genes.tsv`, `nucleotide.fa(.gz)`, etc.). Note, however, that `#paralog` and `#retro` suffixes are double-checked and fixed at the `finalize` step. Certain files outside from the top output level (e.g., `meta/` directory contents) are not revised at the this step and therefore do not contain these suffixes. To check their data in the `meta/` files, strip the additional suffixes first:
 >```
 >echo “transcriptId#chainId#retro” | sed ’s/#retro//g’ | zgrep -f- -Fw meta/exon_meta.tsv.gz
 >echo “transcriptId#chainId1,chainId2$1” | cut -d’$’ -f1 | zgrep -f- -Fw meta/exon_meta.tsv.gz 
@@ -40,26 +41,21 @@ By default, a single projection corresponds to a single orthologous reference tr
 # Query gene names
 ## Query gene inference
 
-TOGA2 borrows the basic rules for gene inference from its predecessor. That means:
-
-1. To be collapsed into a single gene, two projections must overlap by at least one coding base and be located on the same strand.
-
-2. Missing and deleted exons, as well as exons not aligned in the initial genome alignment chain, are ignored for the purpose of gene inference.
-
-3. Orthologous, paralogous, and candidate retrogene projection cannot be mixed within a single query gene. If a paralogous projection overlaps a same-strand orthologous projection by at least one coding base, it is discarded from the final results and does not participate in query gene inference. 
+Which transcripts belong to a query gene is inferred from overlapping projections. Two projections that overlap by at least one coding exon base on the same strand are attributed to the same query gene. 
+Importantly, orthologous, paralogous, and retrogene candidate projections cannot be mixed within a single query gene. That means if a paralogous projection overlaps a same-strand orthologous projection by at least one coding base, it is discarded from the final results and is not considered in query gene inference. Likewise, processed pseudogenes (and the subset of retrogene candidates) that overlapping orthologous or paralogous predictions are not considered in query gene inference. 
 
 >[!TIP]
 > Thus, gene inference precedence order is: `ortholog > paralog > processed_pseudogene`; orthologous predictions ‘evict’ paralogs annotated in the same locus, and both orthologs and paralogs cancel the overlapping processed pseudogene predictions.
 
-As a consequence of point 3, the only paralogous and processed pseudogene projections that remain in the final annotation refer to potential new gene loci. This is a safeguard mechanism against rare cases when TOGA may misclassify an orthologous projection as a paralog or a processed pseudogene: since for these cases overlap with an orthologous projection is unlikely, TOGA2 will not miss the locus but annotate it, albeit mislabeling it as a paralog/retrogene.
+That means only those paralogous projections and retrogene candidates that remain in the final annotation are considered potential query genes. 
 
 ## Query gene naming
 Query gene names are named in two steps:
-* at the `gene_inference` step, identified query genes are assigned a technical name in the reg_${num} notation. If you halt execution at this step or anywhere else prior to the `finalize` step, genes will preserve these names
-* at the `finalize` step, the refined query gene predictions get their names after their orthologous genes in the reference. Orthology relationship between reference and query genes is based on the orthology_classification.tsv contents. Inactivated and non-orthologous query genes get specific prefixes to their names.
+* at the `gene_inference` step, identified query genes are assigned a technical name in the `reg_${num}` notation. If you halt execution at this step or anywhere else prior to the `finalize` step, genes will preserve these names
+* at the `finalize` step, the refined query gene predictions get their names after their orthologous reference genes, utilizing the orthology relationship between reference and query based on the `orthology_classification.tsv`. 
 
->[!NOTE]
->Before version 2.0.5, TOGA2 retained reg_${num} for lost and missing orthologs, paralogs, and processed pseudogenes in the final output files.
+>[!IMPORTANT]
+>Before version 2.0.5, TOGA2 retained reg_${num} names for lost and missing orthologs, paralogs, and processed pseudogenes in the final output files.
 
 ## Orthologous gene names
 Genes inferred from functional (non-lost/missing) orthologous projections get their names based on the results presented in `orthology_classification.tsv` according to their orthology relationship status.
@@ -143,11 +139,9 @@ chr6	48975142	48977773	ENSG00000002726_b	0	+
 ```
 ### many:many orthologs
 
-In the most confounded cases, each query gene gets names after all genes which projections were annotated in this locus. Since reference genes in the many:many orthology cliques might correspond to more than one query locus by definition, occurrence of each reference gene in the query gene names bears copy number preceded by underscore. Other than that, the naming logic is similar to that for many:1 loci:
+We use the naming logic for many:1 loci (detailed above), with one key difference. Since a reference gene in a many:many orthology clique can correspond to more than one query locus, occurrence of each reference gene in the query gene names bears copy number preceded by underscore. A schematic representation of gene naming looks as follows:
 
-* For genes with two or three orthologs, the query name is a comma-separated list of reference gene names
-
-* For genes with more than three orthologs, a random ortholog’s name followed by ‘plus’ symbol (‘+’) is used as a query gene’s name
+[[https://github.com/hillerlab/TOGA2/blob/develop/wiki/m2m_gene_naming.png]]
 
 `orthology_classification.tsv`:
 ```
@@ -183,30 +177,27 @@ chr1	117741369	117802425	ENSG00000184635_1,ENSG00000241149_6	0	+
 chr13	67442304	67449476	ENSG00000241149_2,XM_047416470_2,ENSG00000197124_1	0	-
 ...
 ```
-## Non-functional and non-orthologous genes
+## Non-intact and non-orthologous genes
 
-Query genes that do not appear in orthology_classification.tsv get their names by a scheme similar to that of functional orthologs. To discriminate these genes from the functional ortholog items, their names are prepended a prefix designating their status. 
+These genes obtain their names just like the functional orthologs; however, to discriminate these genes from functional orthologs, their status is listed in the prefix of their name.
 
 >[!IMPORTANT]
 >Prefixes designate the status of <u>query gene</u>, not the individual reference genes whose projection contributed to this gene inference. For example, a name lost_ENSG00000135314,ENSG00000256980 describes a lost query gene annotated based on projections from reference genes ENSG00000135314 and ENSG00000256980, not a lost orthologous copy ENSG00000135314 + intact ortholog of ENSG00000256980.
 
 ### Lost and missing orthologs
 
-Genes annotated as *Lost* or *Missing* annotations (those without an orthologous projection at the query locus) get the their names similar to 1:1 and many:1 projections:
+Other genes classified as lost or missing are named like the 1:1 and many:1 orthologous projections (detailed above). In any case, a reference gene name appears more than once in the lost/missing query gene names, it gets a _${num} suffix to discriminate it from other instances of the same gene appearing in the names (e.g., `lost_ENSG00000115756_5`). This prevents duplicate names for lost or missing copies of the same ortholog.
 
-* single reference gene name;
-* up to three reference gene names separated by comma;
-* a single reference gene name followed by ‘plus’ (‘+’) for four or more reference genes,
+>[!NOTE]
+>Note that reference genes that are entirely deleted (lost) or completely missing (e.g. the entire gene overlaps an assembly gap) in the query are not annotated. Hence, there is no query gene to be named after them. 
 
 To separate them from the intact query genes, genes inferred from the inactivated projections are marked with a prefix, which might differ depending on the highest projection loss status in this locus:
 
-* if the highest loss status among the projections from which the gene was inferred is M (Missing), the gene name is preceded by `missing_` prefix. Thorough annotation of such genes is usually hampered by assembly gaps, contig fragmentation, or other technical artefacts, which prevents definitive conclusion on their functionality.
-* if at leas one projection annotated in the locus has loss status other than Missing, the gene gets the `lost_` prefix. 
+* A query gene classified as *Missing* gets the `missing_` prefix in the name. 
+* A query gene classified as *Lost* gets the `lost_` prefix in the name. 
 
 >[!NOTE]
->By default, TOGA2 considers the following loss categories as functionally intact: *Fully Intact* (*FI*), *Intact* (*I*), *Partially Intact* (*PI*), and *Uncertain Loss* (*UL*). This means that the only other non-functional loss category apart from *Missing* is *Lost* (*L(). This list expands appropriately if more stringent loss prerequisites for functional intactness are set with the `--accepted_loss_symbols` flag.
-
-To prevent duplicate names for lost copies of the same ortholog, each occurrence of each query gene is followed by a numeric ID separated by underscore (e.g., `lost_ENSG00000115756_5`).  
+>By default, TOGA2 considers the following loss categories as functionally intact: *Fully Intact* (*FI*), *Intact* (*I*), *Partially Intact* (*PI*), and *Uncertain Loss* (*UL*). This means that by default `lost_` genes have *Lost* (*L*) status. This behaviour can be changed with the `--accepted_loss_symbols` flag.
 
 `query_genes.tsv`:
 ```
@@ -231,7 +222,7 @@ chr1	12120804	12120959	paralog_XM_011546186	0	-
 
 ### Retrogenes
 
-Retrogene candidates get the retro_ prefix. Note that retrogenes here imply processed pseudogene projections with loss status of *Fully Intact* (*FI*) or *Intact* (*I*); processed pseudogenes with other loss statuses are not considered in the gene inference and are annotated in the `processed_pseudogenes.bed` file instead.
+Retrogene candidates get the `retro_` prefix. Note that retrogenes here imply processed pseudogene projections with loss status of *Fully Intact* (*FI*) or *Intact* (*I*); processed pseudogenes with other loss statuses are not considered in the gene inference and are annotated in the `processed_pseudogenes.bed` file instead.
 `query_genes.tsv`:
 ```
 retro_ENSG00000029993	ENST00000325307.12#HMGB3#13785#retro
