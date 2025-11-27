@@ -26,23 +26,23 @@ Data on functional conservation of annotated homologs, gene loss, and inactivati
 ## Alignments
 Alignments between reference transcripts and their annotated homologs in the query
 
-* [codon_aln.fa(.gz)](#codon_alnfa(gz))
-* [exon_aln.fa(.gz)](#exon_alnfa(gz))
-* [protein_aln.fa(.gz)](#protein_aln.fa(.gz))
+* [codon_aln.fa(.gz)](#codon_alnfagz)
+* [exon_aln.fa(.gz)](#exon_alnfagz)
+* [protein_aln.fa(.gz)](#protein_alnfagz)
 
 ## Annotated sequences
 Full sequences for annotated transcripts
 
-* [nucleotide.fa(.gz)](#nucleotide.fa(.gz))
-* [protein.fa(.gz)](#protein.fa(.gz))
-* [exon_seqs.2bit](#exon_seqs.2bit)
+* [nucleotide.fa(.gz)](#nucleotidefagz)
+* [protein.fa(.gz)](#proteinfagz)
+* [exon_seqs.2bit](#exon_seqs2bit)
 
 ## Information about the TOGA2 run
 Overview of TOGA2 results, including items discarded from the final output
 
-* [rejected_items.tsv](#rejected_items.tsv)
-* [toga.table(.gz)](#toga.table(.gz))
-* [summary.txt](#summary.txt)
+* [rejected_items.tsv](#rejected_itemstsv)
+* [toga.table(.gz)](#togatablegz)
+* [summary.txt](#summarytxt)
 
 
 # Definitions
