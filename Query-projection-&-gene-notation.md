@@ -197,7 +197,8 @@ To separate them from the intact query genes, genes inferred from the inactivate
 * A query gene classified as *Lost* gets the `lost_` prefix in the name. 
 
 >[!NOTE]
->By default, TOGA2 considers the following loss categories as functionally intact: *Fully Intact* (*FI*), *Intact* (*I*), *Partially Intact* (*PI*), and *Uncertain Loss* (*UL*). This means that by default `lost_` genes have *Lost* (*L*) status. This behaviour can be changed with the `--accepted_loss_symbols` flag.
+>Note: By default, TOGA2 considers the following loss categories as functionally intact: *Fully Intact* (*FI*), *Intact* (*I*), *Partially Intact* (*PI*), and *Uncertain Loss* (*UL*). 
+>This can be changed with the `--accepted_loss_symbols` flag. For example, if *UL* is excluded from `--accepted_loss_symbols`, then a query gene with the highest projection status *UL* will also get the `lost_` prefix.
 
 `query_genes.tsv`:
 ```
