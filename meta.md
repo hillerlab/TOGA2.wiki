@@ -2,6 +2,7 @@
 >This page is under development
 
 # Contents
+The detailed information on each file is given below.
 
 ## Projection classification metadata
 * projection_features.tsv
