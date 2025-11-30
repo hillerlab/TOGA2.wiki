@@ -8,9 +8,9 @@ Each rejections status entry in this page has the following properties:
 # Rejection reasons
 
 ### ALL_ORTHS_DISCARDED
-**Level**: PROJECTION  
+**Level**: `PROJECTION`  
 **Loss status**: Highest at the time of rejection  
-**Comment text**: `No projections reached the orthology step`. 
+**Comment text**: `No projections reached the orthology step`  
 **Rejection step**: `orthology`  
 Transcripts for which all projections were discarded at the orthology classification level, e.g due to weak edge support in the orthology graph.  
 
