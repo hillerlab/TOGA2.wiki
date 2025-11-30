@@ -149,7 +149,7 @@ Reference transcripts located on contigs (scaffolds, chromosomes, etc.) deprecat
 
 ### SECOND_BEST
 **Level**: `PROJECTION`  
-**Loss status**: Defined at the alignment step
+**Loss status**: Defined at the alignment step  
 **Comment text**: `Insufficiently covered exons in second-best projection`  
 **Rejection step**: `gene_inference`  
 Orthologous projection with orthology probability lower than the highest for a given reference transcript that overlaps top orthologous prediction for this or other transcript.
