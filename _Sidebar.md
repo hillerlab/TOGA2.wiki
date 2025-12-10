@@ -5,7 +5,7 @@
 * [Input files](https://github.com/hillerlab/TOGA2/wiki/Input-files)
 * [Pipeline description]()
     * [Orthology prediction](https://github.com/hillerlab/TOGA2/wiki/Orthology-prediction)
-    * [Projection preprocessing]
+    * [Projection preprocessing]()
     * [Exon annotation](https://github.com/hillerlab/TOGA2/wiki/Exon-annotation)
     * [Inactivating mutations]()
     * [Query gene inference]()
