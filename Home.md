@@ -24,7 +24,7 @@ To facilitate user experience, most of the pages have short introduction section
 * [Input files](https://github.com/hillerlab/TOGA2/wiki/Input-files)
 * [Pipeline description]()
     * [Orthology prediction](https://github.com/hillerlab/TOGA2/wiki/Orthology-prediction)
-    * [Exon classification]()
+    * [Exon annotation](https://github.com/hillerlab/TOGA2/wiki/Exon-annotation)
     * [Inactivating mutations]()
     * [Query gene inference]()
     * [Loss status classification]()
