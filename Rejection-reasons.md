@@ -32,7 +32,7 @@ Extra chains exceeding the maximum number of chains per transcript (X). For each
 **Level**: `PROJECTION`  
 **Loss status**: *N*  
 **Comment text**: `Potential chimeric projection`  
-**Rejection step**: `preprocessing`  
+**Rejection step**: `alignment`  
 Projections overlapping two or more non-overlapping projections of the same reference transcript.  
 
 ### EXCEEDS_MEMORY:X
