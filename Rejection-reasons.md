@@ -35,6 +35,13 @@ Extra chains exceeding the maximum number of chains per transcript (X). For each
 **Rejection step**: `alignment`  
 Projections overlapping two or more non-overlapping projections of the same reference transcript.  
 
+### CHROM_UNALIGNED
+**Level**: `TRANSCRIPT`  
+**Loss status**: *M* (previously *N*)  
+**Comment text**: `No chain corresponds to reference chromosome`  
+**Rejection step**: `feature_extraction`  
+Transcripts for which the whole reference chromosome (contig, scaffold, etc.) is missing from the genome alignment chains. Loss status was set to *N* in the earlier TOGA2 versions. Appears only if legacy feature extraction procedure is enabled.
+
 ### EXCEEDS_MEMORY:X
 **Level**: `PROJECTION`  
 **Loss status**: *L*  
@@ -105,12 +112,26 @@ Rejection due to the query locus being too small to accommodate for the referenc
 **Rejection step**: `preprocessing`  
 Same as INSUFFICIENT_SEARCH_SPACE, but the query locus also overlaps an assembly gap.
 
+### MULTIPLE_ORTHOLOGY
+**Level**: `TRANSCRIPT`  
+**Loss status**: *M* (previously *N*)
+**Comment text**: `Multiple orthologs detected`  
+**Rejection step**: `preprocessing`  
+Transcripts for which more than one orthologous chain was detected. Loss status was set to *N* in the earlier TOGA2 versions (before v2.0.7). Appears only if `--one2ones_only` is set.
+
 ### NON_CODING
 **Level**: `TRANSCRIPT`  
 **Loss status**: *N*
 **Comment text**: `Does not have a coding sequence`  
 **Rejection step**: `setup`  
 Reference transcripts with no annotated coding sequence according to input BED12 file.
+
+### NO_CHAINS
+**Level**: `TRANSCRIPT`  
+**Loss status**: *M* (previously *N*)  
+**Comment text**: `No covering chains detected`  
+**Rejection step**: `preprocessing`  
+Projections with absolutely no classifiable (orthologous/paralogous/spanning/processed pseudogene) chains which somehow reached the `preprocessing` step. Before v2.0.7, were classified as *Undefined*.
 
 ### NO_PROJ
 **Level**: `TRANSCRIPT`  
@@ -125,6 +146,13 @@ Transcripts with no projections eligible for classification (e.g., due to insuff
 **Comment text**: `Transcript is out of frame`  
 **Rejection step**: `setup`  
 Reference transcripts with coding sequence length not divisible by three, indicating reading frame shift or an incomplete reading frame. 
+
+### REDUNDANT
+**Level**: `PROJECTION`  
+**Loss status**: *N*  
+**Comment text**: `Redundant projection to the given locus`  
+**Rejection step**: `alignment`  
+Projections overlapping other projections of the same reference transcript and exceeding maximum memory ceiling for the alignment jobs.
 
 ### REDUNDANT_PARALOG
 **Level**: `PROJECTION`  
@@ -163,10 +191,10 @@ Projection for which no coding bases are aligned in the genome alignment chain. 
 
 ### TRANSCRIPT_UNALIGNED
 **Level**: `TRANSCRIPT`  
-**Loss status**: *N*/*M*  
+**Loss status**: *M* (previously *N*)  
 **Comment text**: `No chain corresponds to the transcript`  
 **Rejection step**: `feature_extraction`  
-Transcripts for which no overlapping genes were found. Loss status was set to N in the earlier TOGA2 versions, then switched to M.
+Transcripts for which no overlapping genes were found. Loss status was set to *N* in the earlier TOGA2 versions. Appears only if legacy feature extraction procedure is enabled.
 
 ### WEAK_EDGE
 **Level**: `PROJECTION`  
@@ -174,3 +202,10 @@ Transcripts for which no overlapping genes were found. Loss status was set to N 
 **Comment text**: `Weak orthology graph edge`  
 **Rejection step**: `orthology`  
 Projection discarded during orthology graph reduction due to insufficient orthology probability.
+
+### ZERO_ORTHOLOGY
+**Level**: `TRANSCRIPT`  
+**Loss status**: *M* (previously *N*)  
+**Comment text**: `No orthologous chains detected`  
+**Rejection step**: `preprocessing`  
+Transcripts with no orthologous chains detected. Relevant only if `--orthologs_only` option is set. Before v2.0.7, were classified as *Undefined*.
