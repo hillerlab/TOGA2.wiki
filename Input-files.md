@@ -1,5 +1,5 @@
 # Mandatory input
-
+The following file are required for TOGA2 to run.
 ## 2bit genome files
 TOGA2 accepts reference and query genome sequences in [.2bit](https://genome.ucsc.edu/FAQ/FAQformat.html#format7) format. FASTA format sequences can be converted into .2bit with UCSC `faToTwoBit` utility:
 ```bash
@@ -40,29 +40,58 @@ Below is a non-exhaustive list of potential quirks to check your chain files for
 
     There is currently no best recipe for optimal cutoff estimation, but generally lowering the threshold below 1000 is not recommended.
 
-## Reference annotation Bed file
+## Reference annotation BED file
 > [!NOTE] 
 > To be expanded
 
-### Bed file sanity checklist
+### BED file sanity checklist
 1. TOGA2 uses certain special characters as delimiters in the output data, limiting the number of symbols valid for use in input transcripts’ names. The accepted symbols include Latin alphabet letters (upper- and lowercase), digits, dots (‘.’), hyphens (‘-‘), and sharps (‘#’). Transcripts containing any other symbols are discarded at the initial step of TOGA pipeline. 
     * Despite being the primary field delimiter in query transcripts’ names, the sharp (‘#’) symbol is accepted in reference transcripts. Annotation files provided with TOGA2 release version contain reference gene names separated from transcript identifiers by sharp (`${transcript_id}#${gene_id}`) to facilitate results analysis and interpretation, and we highly recommend the users to format transcript names in the similar manner. <u>Note</u> that additional data contained in transcript names are not anyhow used by TOGA2, and gene names added to transcripts <u>do not</u> serve as a substitute for input isoform file.
-2. The `prepare-input` mode automatically tests the input annotation for the points listed above. Running preparation pipeline on your input data before running TOGA2 annotations is highly recommended.
+2. The `prepare-input` mode automatically tests the input annotation for the points listed above. If you use TOGA2 with a custom BED file input, running preparation pipeline on your input data beforehand is highly recommended.
 
 ### Converting GTF/GFF files into Bed12 format
 > [!NOTE] 
 > To be expanded
 
-# Additional input
+# Semi-mandatory input
+The following files are not required for TOGA2 execution but provide the best annotation experience. Starting from version 2.0.7, the respective command line arguments are mandatory in TOGA2; if you do not have or do not want to provide any of these files, you have to set the respective placeholder flag.
 
 ## Isoform table
 > [!NOTE] 
 > To be expanded
+A two-column, tab-separated file mapping reference transcripts to the respective reference genes. The file is expected to have no header and contain the following information:
+* the first column contains reference gene names;
+* the second column contains the reference transcripts’ names corresponding to the genes in the first column. One line contains information on one transcript’s mapping, making this file a [narrow data](https://en.wikipedia.org/wiki/Wide_and_narrow_data) format.  
+Below is an excerpt from the human hg38 assembly isoform file provided with TOGA2 (`hg38.toga.isoforms.tsv`, v2.0.0 onwards). Gene `ENSG00000157388` has seven distinct isoforms, therefore appearing seven times in the isoform file, once for each isoform:
+```
+ENSG00000157388	ENST00000288139.11#CACNA1D
+ENSG00000157388	ENST00000350061.11#CACNA1D
+ENSG00000157388	ENST00000481478.2#CACNA1D
+ENSG00000157388	ENST00000636938.1#CACNA1D
+ENSG00000157388	ENST00000637424.1#CACNA1D
+ENSG00000157388	NM_001128839.3#CACNA1D
+ENSG00000157388	XM_005265448.4#CACNA1D
+```
+
+### Isoform file sanity checklist
+* **Do not** include any header in this file. Since TOGA2 does not expect any header item when parsing this file, your column titles will appear in the orthology and loss summary files as *Lost*/*Missing*/*Undefined* items, distorting the overall gene loss and orthology statistics.
+* Genes must have unique names; obviously, two or more genes sharing the same name in your isoform file will be treated as a single gene for the purpose of orthology classification and gene loss assessment.
 
 ## U12 & non-canonical U2 introns file
 > [!NOTE] 
 > To be expanded
 
+## SpliceAI output directory
+> [!NOTE]
+> To be expanded
+The directory is expected to store four BigWig files, one for each DNA strand and splice site combination:
+* `spliceAiAcceptorMinus.bw`
+* `spliceAiAcceptorPlus.bw`
+* `spliceAiDonorMinus.bw`
+* `spliceAiDonorPlus.bw`
+
+# Additional input
+These files are not necessary for TOGA2 execution or have stable defaults provided with TOGA2.
 ## CESAR2 profiles
 > [!NOTE] 
 > To be expanded
