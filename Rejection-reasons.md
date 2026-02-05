@@ -139,6 +139,8 @@ Projections with absolutely no classifiable (orthologous/paralogous/spanning/pro
 **Comment text**: `No classifiable projections found`  
 **Rejection step**: `classification`  
 Transcripts with no projections eligible for classification (e.g., due to insufficient chain scores).
+>[!NOTE]
+Between versions `2.0.2` and `2.0.6` included, transcripts with no projections were missing from the rejection file; as a result, respective genes would get loss status *N* instead of *M* in `loss_summary.tsv`.
 
 ### OUT_OF_FRAME
 **Level**: `TRANSCRIPT`  
