@@ -47,7 +47,9 @@ Below is a non-exhaustive list of potential quirks to check your chain files for
 ### BED file sanity checklist
 1. TOGA2 uses certain special characters as delimiters in the output data, limiting the number of symbols valid for use in input transcripts’ names. The accepted symbols include Latin alphabet letters (upper- and lowercase), digits, dots (‘.’), hyphens (‘-‘), and sharps (‘#’). Transcripts containing any other symbols are discarded at the initial step of TOGA pipeline. 
     * Despite being the primary field delimiter in query transcripts’ names, the sharp (‘#’) symbol is accepted in reference transcripts. Annotation files provided with TOGA2 release version contain reference gene names separated from transcript identifiers by sharp (`${transcript_id}#${gene_id}`) to facilitate results analysis and interpretation, and we highly recommend the users to format transcript names in the similar manner. <u>Note</u> that additional data contained in transcript names are not anyhow used by TOGA2, and gene names added to transcripts <u>do not</u> serve as a substitute for input isoform file.
-2. The `prepare-input` mode automatically tests the input annotation for the points listed above. If you use TOGA2 with a custom BED file input, running preparation pipeline on your input data beforehand is highly recommended.
+2. All transcripts are expected to have a coding sequence of at least one base and a complete reading frame (i.e., coding sequence length divisible by three).
+3. The `prepare-input` mode automatically tests the input annotation for the points listed above. If you use TOGA2 with a custom BED file input, running preparation pipeline on your input data beforehand is highly recommended.
+4. Alternatively, transcripts that do not comply with the requirements above are discarded at the `setup` step of the TOGA2 pipeline. For the purpose of gene loss analysis, these transcripts are assigned an *N* loss status. Reference genes which have all their isoforms discarded due to technical issues are also classified as *N*.
 
 ### Converting GTF/GFF files into Bed12 format
 > [!NOTE] 
