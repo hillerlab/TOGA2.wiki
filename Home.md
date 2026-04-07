@@ -20,8 +20,11 @@ To facilitate user experience, most of the pages have short introduction section
 
 # Contents
 
+* [Start page](https://github.com/hillerlab/TOGA2/wiki)
 * [Installation](https://github.com/hillerlab/TOGA2/wiki/Installation)
 * [Input files](https://github.com/hillerlab/TOGA2/wiki/Input-files)
+    * [Automated input generation with "prepare‐input" mode](https://github.com/hillerlab/TOGA2/wiki/Automated-input-generation-with-%22prepare%E2%80%90input%22-mode)
+    * [SpliceAI prediction generation with “spliceai" mode](https://github.com/hillerlab/TOGA2/wiki/SpliceAI-prediction-generation-with-“spliceai%22-mode)
 * [Pipeline description]()
     * [Orthology prediction](https://github.com/hillerlab/TOGA2/wiki/Orthology-prediction)
     * [Projection preprocessing]()
