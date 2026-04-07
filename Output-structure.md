@@ -68,9 +68,10 @@ TOGA2 (v2.0.3) has the following output structure (for brevity’s sake, content
 * Heavy files (FASTA sequence files and certain tables) are compressed into gzip format (compression level 5) at the `finalize` step of TOGA2 pipeline.
 * All general file formats used correspond to their standard description:
     * BED: https://genome.ucsc.edu/FAQ/FAQformat.html#format1
-    * GFF: https://genome.ucsc.edu/FAQ/FAQformat.html#format3
     * bigBed: https://genome.ucsc.edu/goldenPath/help/bigBed.html
+    * bigWig: https://genome.ucsc.edu/goldenPath/help/bigWig.html
     * FASTA: https://arep.med.harvard.edu/seqanal/fasta.html
+    * GFF: https://genome.ucsc.edu/FAQ/FAQformat.html#format3
     * 2bit: https://genome.ucsc.edu/FAQ/FAQformat.html#format7
 
 # Exploring the directory structure
