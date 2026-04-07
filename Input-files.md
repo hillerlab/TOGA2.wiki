@@ -60,10 +60,12 @@ The following files are not required for TOGA2 execution but provide the best an
 
 ## Isoform table
 > [!NOTE] 
-> To be expanded
+> To be expanded  
+
 A two-column, tab-separated file mapping reference transcripts to the respective reference genes. The file is expected to have no header and contain the following information:
 * the first column contains reference gene names;
 * the second column contains the reference transcripts’ names corresponding to the genes in the first column. One line contains information on one transcript’s mapping, making this file a [narrow data](https://en.wikipedia.org/wiki/Wide_and_narrow_data) format.  
+
 Below is an excerpt from the human hg38 assembly isoform file provided with TOGA2 (`hg38.toga.isoforms.tsv`, v2.0.0 onwards). Gene `ENSG00000157388` has seven distinct isoforms, therefore appearing seven times in the isoform file, once for each isoform:
 ```
 ENSG00000157388	ENST00000288139.11#CACNA1D
@@ -84,22 +86,50 @@ ENSG00000157388	XM_005265448.4#CACNA1D
 > To be expanded
 
 ## SpliceAI output directory
-> [!NOTE]
-> To be expanded
-The directory is expected to store four BigWig files, one for each DNA strand and splice site combination:
+
+A directory with SpliceAI splice site predictions for the query genome. These predictions are used at the alignment step for improved exon boundary annotation; if `--intron_gain_check` flag is set, they are also used for query-specific intron annotation. See [Using SpliceAI predictions with TOGA2](https://github.com/hillerlab/TOGA2/wiki/Using-SpliceAI-predictions-with-TOGA2) for more details.  
+
+SpliceAI predictions are provided with the `--spliceai_dir` option. This is argument is semi-mandatory; if you do not want to use the SpliceAI-related features in your TOGA2 run, the `--no_spliceai` flag is expected. Starting from version `v2.0.7`, if `--input_directory` argument is used for “bundled” input specification, the SpliceAI directory is sought for in the `query` directory.
+
+The directory is expected to store four [BigWig](https://genome.ucsc.edu/goldenPath/help/bigWig.html) files, one for each DNA strand and splice site combination:
 * `spliceAiAcceptorMinus.bw`
 * `spliceAiAcceptorPlus.bw`
 * `spliceAiDonorMinus.bw`
 * `spliceAiDonorPlus.bw`
 
+All BigWig files are expected to have headers to count the start positions from. Each Wiggle block has both fixed step and span equal to 1. Each line between the headers corresponds to the respective genomic position and contains the corresponding splice site dinucleotide start probability.
+
+```
+HERE BE AN EXAMPLE
+```
+
+The SpliceAI directory with the necessary files can be generated with the TOGA2 `spliceai` mode. The resulting f See [SpliceAI prediction generation with “spliceai" mode](https://github.com/hillerlab/TOGA2/wiki/SpliceAI-prediction-generation-with-“spliceai%22-mode) for annotation generation and file specification.
+
+
 # Additional input
 These files are not necessary for TOGA2 execution or have stable defaults provided with TOGA2.
 ## CESAR2 profiles
-> [!NOTE] 
-> To be expanded
+TOGA2 uses [CESAR2](https://github.com/hillerlab/CESAR2.0) for exon alignment. Apart from the reference and query sequences, CESAR2 needs nucleotide frequency profiles for intronic sequences bordering the exon, including the splice sites. These profiles are presented as four-column tab-separated tables, with each column standing for each of the four major nucleotides, and each row corresponding to nucleotide position relative to the exon-intron boundary:
+ * acceptor splice site profiles have 22 rows, containing frequencies for positions -22 to -1, where -1 is the last base of the upstream intron;
+* for donor splice sites, profile files contain six rows, bearing frequencies at positions 1 to 6, where 1 is the first base of the downstream intron.  
+
+In addition to separate acceptor and donor profiles, TOGA2 discriminates splice sites with regard to their intron class (U2 or U12) and canonicity (canonical for GT-AG splice site dinucleotide composition, non-canonical for the rest). Together, that gives 8 separate splice site profile files. In addition, special codon profiles are provided for the first exon’s 22 upstream intergenic bases (“acceptor”, 10 positions) and the last exon’s six downstream intergenic bases (“donor”, 6 positions).  
+
+Starting from version `v2.0.8`, all CESAR profiles except for first exon acceptor and last exon donor can be provided as a single directory with the `--cesar_profile_dir` option. The files are expected to be named according to their splice site, intron class, and “canonicity”, as follows:
+* `canon_U2_acceptor.tsv`
+* `canon_U2_donor.tsv`
+* `canon_U12_acceptor.tsv`
+* `canon_U12_donor.tsv` 	
+* `nonCanon_U2_acceptor.tsv`
+* `nonCanon_U2_donor.tsv`
+* `nonCanon_U12_acceptor.tsv`
+* `nonCanon_U12_donor.tsv` 
+
+All these profiles are generated in a single directory with `prepare-input` command (see [here](https://github.com/hillerlab/TOGA2/wiki/Automated-input-generation-with-%22prepare%E2%80%90input%22-mode) for more details). It also generates profiles with uniform nucleotide probabilities in all positions (`equiprobable_acceptor.tsv` and `equiprobable_donor.tsv`, respectively). These profiles can be used if certain intron classes are underrepresented in your reference data, resulting in suboptimal profile inference; for example, CESAR2 profiles supplied with TOGA2 use the equiprobable acceptor profile instead of `nonCanon_U12_acceptor.tsv` due to scarcity of respective splice sites in the human annotation used.
+
+>[!NOTE]
+>As of now (version `v2.0.8`), special profiles for the first and last exons are not generated by `prepare-input`. These are supplied with TOGA2 under `supply/CESAR2.0/profiles/firstCodon_profile.tsv` and `supply/CESAR2.0/profiles/lastCodon_profile.tsv`.
 
 ## Transcript URL table
 > [!NOTE] 
 > To be expanded
-
-# TOGA2 `prepare-input` mode
