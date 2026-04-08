@@ -9,7 +9,7 @@
     * [Orthology prediction](https://github.com/hillerlab/TOGA2/wiki/Orthology-prediction)
     * [Projection preprocessing]()
     * [Exon annotation](https://github.com/hillerlab/TOGA2/wiki/Exon-annotation)
-    * [Inactivating mutations]()
+    * [Inactivating mutations](https://github.com/hillerlab/TOGA2/wiki/Inactivating-mutations)
     * [Query gene inference]()
     * [Loss status classification](https://github.com/hillerlab/TOGA2/wiki/Loss-status-classification)
         * [Computing CDS integrity statistics](https://github.com/hillerlab/TOGA2/wiki/Computing-CDS-integrity-statistics)
