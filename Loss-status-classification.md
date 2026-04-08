@@ -145,7 +145,7 @@ Each loss status is represented by its own colour in the genome browser. Followi
 
 **Undefined* projections do not appear in the final results, including browser files.
 >[!TIP]
->RGB colors for projections are contained in field 9 of BED12 annotation files and can be used for quick selection of projection entries of desired loss statuses. For example, if you want to get BED12 records for FI and I projections with consulting with the `loss_summary.tsv` file, you might do the following:
+>RGB colors for projections are contained in field 9 of BED12 annotation files and can be used for quick selection of projection entries of desired loss statuses. For example, if you want to get BED12 records for *FI* and *I* projections with consulting with the `loss_summary.tsv` file, you might do the following:
 >```bash
 >awk -F'\t' '$9 == "0,0,100" || $9 == "0,0,200"' query_annotation.bed
 >```
