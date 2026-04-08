@@ -4,15 +4,18 @@
     1. [Loss status inference](#loss-status-inference)
         1. [Exon presence](#exon-presence)
         2. [Inactivating mutations](#inactivating-mutations)
-        3. [Coding sequence integrity statistics]()
-        4. [Criteria for loss statuses]()
-    2. [Paralogous projections]()
-    3. [Processed pseudogene projections]()
-    4. [Loss status visualising in the genome browser]()
-3. [Transcript and gene loss classification](#transcript_and_gene_loss_classification)
+        3. [Coding sequence integrity statistics](#coding-sequence-integrity-statistics)
+        4. [Criteria for loss statuses](#criteria-for-loss-statuses)
+    2. [Paralogous projections](#paralogous-projections)
+    3. [Processed pseudogene projections](#processed-pseudogene-projections)
+    4. [Loss status visualising in the genome browser](#loss-status-visualising-in-the-genome-browser)
+3. [Transcript and gene loss classification](#transcript-and-gene-loss-classification)
     1. [Transcripts/genes with spanning chain projections]()
     2. [Transcripts/genes with paralogous projections only]()
     3. [Processed pseudogenes]()
+
+>[!TIP]
+>If you’re looking for a color/RGB code reference for gene loss categories, go to [Loss status visualising in the genome browser](#loss-status-visualising-in-the-genome-browser)
 
 The loss status provides information about the intactness of the reading frame and is inferred at the level of projections, transcripts and genes, as follows. 
 1. Query projections are classified at the `alignment` step based on the profile of gene-inactivating mutations (frameshifting deletions and insertions, stop codon mutations, exon deletions, disruption of the splice site dinucleotides) and coding sequence similarity statistics. Exon presence is inferred by sequence identity to the reference, whether the exon sequence aligns in the genome alignment chain, and SpliceAI splice site scores. 
@@ -78,5 +81,30 @@ Individual exons comprising ≥40% of the CDS in the reference transcript are re
 For more information on how exons are annotated in TOGA2, how alignment similarity to reference transcript is estimated, and how exon presence is inferred, consult the [Exon annotation]() page.
 
 ### Inactivating mutations
+
+### Coding sequence integrity statistics
+
+### Criteria for loss statuses
+
+## Paralogous projections
+
+## Processed pseudogene projections
+
+## Loss status visualising in the genome browser
+Each loss status is represented by its own colour in the genome browser. Following the [BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) file format, projection loss status colors are encoded as RGB values in column 9 of all projection-containing BED files (e.g., `query_annotation.bed`, `query_annotation.with_utrs.bed`, and UCSC browser track BigBed files).
+
+| Loss status | Abbreviation | Color | Color RGB |
+| ----------- | ------------ | ----- | --------- |
+| *Fully Intact* | *FI* | Navy blue | 0,0,100 |
+| *Intact* | *I* | Blue | 0,0,200 |
+| *Partially Intact* | *PI* | Cyan blue | 0,200,255 |
+| *Uncertain Loss* | *UL* | Salmon | 255,160,120 |
+| *Lost* | *L* | Red | 255,50,50 |
+| *Missing* | *M* | Grey | 130,130,130 |
+| *Paralogous* | *PG* | Brown | 159,129,112 |
+| *Processed Pseudogene* | *PP* | Pink | 250,50,200 |
+| *Undefined* | *N* | NA* | NA* |
+
+**Undefined* projections do not appear in the final results, including browser files.
 
 # Transcript and gene loss classification
