@@ -49,6 +49,7 @@ TOGA2 (v2.0.3) has the following output structure (for brevity’s sake, content
 ├── query_genes.bed
 ├── query_genes.tsv
 ├── rejected_items.tsv
+├── summary.txt
 ├── toga.table.gz
 └── ucsc_browser_files
     ├── ${ucsc_prefix}.bb
