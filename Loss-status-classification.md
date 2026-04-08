@@ -1,5 +1,5 @@
 # Contents
-1. [Loss statuses in TOGA2](#Loss_statuses_in_TOGA2)
+1. [Loss statuses in TOGA2](#loss_statuses_in_toga2)
 2. [Projection loss classification](#projection_loss_classification)
     1. [Loss status inference](##lost_status_inference)
         1. [Exon presence](###exon_presence)
