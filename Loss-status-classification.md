@@ -1,7 +1,7 @@
 # Contents
 1. [Loss statuses in TOGA2](#loss-statuses-in-toga2)
 2. [Projection loss classification](#projection-loss-classification)
-    1. [Loss status inference](#lost-status-inference)
+    1. [Loss status inference](#loss-status-inference)
         1. [Exon presence](#exon-presence)
         2. [Inactivating mutations](#inactivating-mutations)
         3. [Coding sequence integrity statistics]()
