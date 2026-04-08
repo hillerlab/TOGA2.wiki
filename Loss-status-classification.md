@@ -59,6 +59,7 @@ The loss status of Projections is inferred right after the CESAR2 `alignment` st
 * inactivating mutations profile: which mutations the projection has, what they are and where in the coding sequence they are located.
 
 Projection loss classification logic is summarized in the following flowchart. When interpreting loss status of individual projections, we suggest that you refer to this flowchart and the feature explanation below.
+
 [[https://github.com/hillerlab/TOGA2/blob/develop/wiki/loss_summary_flowchart.png]]
 ***Abbreviations**: CDS - Coding sequence. See below for detailed explanation of classification features.*
 
@@ -175,6 +176,7 @@ These rules apply to all transcripts and genes in the reference annotation, with
 ## Transcripts/genes with spanning chain projections
 Chains that span a transcript without aligning any of the coding bases are referred to as spanning chains. In the genome browser, spanning chains look as unaligned (double line) or deleted (single line) regions, both referred to as chain gaps, spanning over the coding sequence flanked by the aligned blocks up- and downsteam of the transcript. Spanning chains indicate the failure to align the gene locus to the query assembly, indicating chromosome rearrangements, query assembly gaps, high sequence divergence, or entire locus deletion in the query.
 Because spanning chains do not contain any intronic or flanking intergenic alignments, TOGA2 cannot use its machine learning classifier to infer orthology for those transcripts/genes that only have one or more spanning chains. If the transcript has a single spanning chain, TOGA2 assumes that this is the ortholog. If the transcript has >1 spanning chains, TOGA2 compares the length of the chain gaps. The spanning chain having the shortest chain gap overlapping the transcript is considered to be its orthologous spanning chain. 
+
 [[https://github.com/hillerlab/TOGA2/blob/develop/wiki/spanning_chain_example.png]]
 *An example of spanning chains used for transcript loss classification. Of the two spanning chains, the red one gets preference for loss classification due to the shorter length of the alignment gap spanning over the reference transcript. Depending on whether the unaligned sequence in the query contains an assembly gap, the reference transcript is then classified as either *Missing* or *Lost*.*
 
