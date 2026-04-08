@@ -4,7 +4,7 @@ The detailed information on each file is given below.
 ## Gene annotation
 
 Data on transcripts and genes annotated in the query assembly
-* [query_annotation.bed](#query_annotationsbed)
+* [query_annotation.bed](#query_annotationbed)
 * [query_annotation.with_utrs.bed](#query_annotationwith_utrsbed)
 * [query_annotation.gtf(.gz)](#query_annotationgtfgz)
 * [query_genes.tsv](#query_genestsv)
@@ -58,7 +58,7 @@ For more information on projection and gene naming, see [Query projection & gene
 
 # Gene annotation
 
-## query_annotations.bed
+## query_annotation.bed
 
 The ultimate TOGA2 annotation output, containing all projections annotated by TOGA2 in [BED12](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) format. This file contains:
 
