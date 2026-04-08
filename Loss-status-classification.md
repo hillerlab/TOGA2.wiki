@@ -10,9 +10,9 @@
     3. [Processed pseudogene projections](#processed-pseudogene-projections)
     4. [Loss status visualising in the genome browser](#loss-status-visualising-in-the-genome-browser)
 3. [Transcript and gene loss classification](#transcript-and-gene-loss-classification)
-    1. [Transcripts/genes with spanning chain projections]()
-    2. [Transcripts/genes with paralogous projections only]()
-    3. [Processed pseudogenes]()
+    1. [Transcripts/genes with spanning chain projections](#transcriptsgenes-with-spanning-chain-projections)
+    2. [Transcripts/genes with paralogous projections only](#transcriptsgenes-with-paralogous-projections-only)
+    3. [Retrogenes do not rescue a gene loss](#retrogenes-do-not-rescue-a-gene-loss)
 
 >[!TIP]
 >If you’re looking for a color/RGB code reference for gene loss categories, go to [Loss status visualising in the genome browser](#loss-status-visualising-in-the-genome-browser)
@@ -108,3 +108,6 @@ Each loss status is represented by its own colour in the genome browser. Followi
 **Undefined* projections do not appear in the final results, including browser files.
 
 # Transcript and gene loss classification
+## Transcripts/genes with spanning chain projections
+## Transcripts/genes with paralogous projections only
+## Retrogenes do not rescue a gene loss
