@@ -13,6 +13,9 @@ This page describes details on how TOGA2 determines the presence and intactness 
 
 To infer frameshift or stop codon mutations, TOGA2 considers all reference codons. A reference codon always contains three nucleotides but might correspond to more or less than three nucleotides in the query in case of insertions or deletions, respectively. Depending on whether the number of inserted/deleted nucleotides in the query is divisible by three, these insertion/deletion events might be frame-preserving or frame-shifting; the latter are considered inactivating mutations by default.
 
+>[!TIP]
+>If you’re looking for where to find the CDS intactness statistics (reported in `inactivating_mutations.tsv` in TOGA1), go to [Fetching CDS integrity properties from the output files](#fetching-cds-integrity-properties-from-the-output-files)
+
 ## Codon classification for CDS integrity statistics
 Depending on their status, reference codons are classified into the following categories. 
 * Intact (I): Codons present in the query sequence and not affected by any inactivating mutations. A single reference codon can refer to more than one codon (nucleotide triplet) in the query as long as the inserted triplets do not shift the reading frame:
