@@ -16,6 +16,9 @@ TOGA2 considers only coding genes. A DNA sequence that contains the information 
 ### Inactivating mutation
 A mutation that disrupts the reading frame or splice site. Specifically, inactivating mutations considered by TOGA2 are frameshifting deletions and insertions, stop codon mutations, exon deletions, disruption of the splice site dinucleotides.
 
+### Indel
+A joint term for insertions and deletions.
+
 ### Isoform
 Same as Transcript [2]; a distinct type of transcripts encoded by a given gene.
 
