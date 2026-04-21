@@ -196,7 +196,7 @@ Projection for which no coding bases are aligned in the genome alignment chain. 
 **Loss status**: *M* (previously *N*)  
 **Comment text**: `No chain corresponds to the transcript`  
 **Rejection step**: `feature_extraction`  
-Transcripts for which no overlapping genes were found. Loss status was set to *N* in the earlier TOGA2 versions. Appears only if legacy feature extraction procedure is enabled.
+Transcripts for which no overlapping chains were found. Loss status was set to *N* in the earlier TOGA2 versions. Appears only if legacy feature extraction procedure is enabled.
 
 ### WEAK_EDGE
 **Level**: `PROJECTION`  
