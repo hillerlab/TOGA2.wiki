@@ -59,9 +59,6 @@ Below is a non-exhaustive list of potential quirks to check your chain files for
 The following files are not required for TOGA2 execution but provide the best annotation experience. Starting from version 2.0.7, the respective command line arguments are mandatory in TOGA2; if you do not have or do not want to provide any of these files, you have to set the respective placeholder flag.
 
 ## Isoform table
-> [!NOTE] 
-> To be expanded  
-
 A two-column, tab-separated file mapping reference transcripts to the respective reference genes. The file is expected to have no header and contain the following information:
 * the first column contains reference gene names;
 * the second column contains the reference transcripts’ names corresponding to the genes in the first column. One line contains information on one transcript’s mapping, making this file a [narrow data](https://en.wikipedia.org/wiki/Wide_and_narrow_data) format.  
@@ -76,10 +73,16 @@ ENSG00000157388	ENST00000637424.1#CACNA1D
 ENSG00000157388	NM_001128839.3#CACNA1D
 ENSG00000157388	XM_005265448.4#CACNA1D
 ```
+The isoform file is provided to TOGA2 `run` mode with the `--isoform_file` option. This option is considered semi-mandatory and is expected by default unless the `--no_isoform_file` flag is set.
+>[!WARNING]
+>If the isoform file is not provided, TOGA2 does not report the gene level loss statistics in the `loss_summary.tsv` file. For other applications where the reference gene composition is relevant, TOGA2 treats <u>each</u> reference transcript <u>as a separate gene</u>. In case of alternative splicing events, the independent isoform treatment might distort the orthology relationship statistics. For example, an otherwise 1:1 gene correspondence is classified as many:one if multiple isoforms of the reference gene map to the same locus in the query.  \
+>That being said, the only safe scenario for omitting the isoform file input is if your reference is known to have little to know alternative splicing. For all statistics involving reference genes that are not explicitly reported, use the transcript level statistics instead.
+
 
 ### Isoform file sanity checklist
 * **Do not** include any header in this file. Since TOGA2 does not expect any header item when parsing this file, your column titles will appear in the orthology and loss summary files as *Lost*/*Missing*/*Undefined* items, distorting the overall gene loss and orthology statistics.
 * Genes must have unique names; obviously, two or more genes sharing the same name in your isoform file will be treated as a single gene for the purpose of orthology classification and gene loss assessment.
+* If you reuse the TOGA1 input files, **do not** use the legacy `reg_{number}` notation for query gene naming. The `reg_` notation is used by TOGA2 for provisional gene naming in the intermediate output files; using the same notation for reference names may result in name collision and lead to compromised orthology classification results.
 
 ## U12 & non-canonical U2 introns file
 > [!NOTE] 
