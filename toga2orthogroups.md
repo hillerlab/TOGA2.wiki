@@ -38,7 +38,7 @@ optional:
            --one-to-one            Only write list of one-to-one orthologs
 
 QC:
-             --span-z FLOAT        SpanZ threshold for spanning-rate outlier detection  (default: 3.0)
+             --ortho-z FLOAT       OrthoZ threshold for orthogroup inflation outlier detection  (default: 3.0)
              --fam-z FLOAT         FamZ threshold for family copy-number outlier detection  (default: 3.0)
              --no-qc               Skip species QC diagnostics
 
@@ -74,43 +74,43 @@ Same files as TOGA mode; family IDs are replaced by PANTHER IDs (e.g. `PTHR12371
 
 After building orthogroups, a diagnostic report is printed to stderr. Two complementary signals are computed per species:
 
-**SpanZ — spanning-rate signal**  
-For each qualifying family, the spanning rate is computed as the sum of query genes spanning multiple reference genes, divided by the total number of query genes. Rates are z-scored within each family; positive z-scores are accumulated across families and a final cross-species z-score gives SpanZ. A high SpanZ indicates orthogroup inflation.
+**OrthoZ — orthogroup inflation signal**  
+For each qualifying family, the spanning rate is computed as the sum of query genes spanning multiple reference genes, divided by the total number of query genes. Rates are z-scored within each family; positive z-scores are accumulated across families and a final cross-species z-score gives OrthoZ. A high OrthoZ indicates orthogroup inflation.
 
 **FamZ — copy-number signal**  
 For each qualifying family, copy numbers are z-scored across species. FamZ is the cross-species z-score of the per-species count of families where that species was a copy-number outlier. A high FamZ indicates consistently abnormal gene copy numbers, possibly due to assembly issues (high proportion of inactivated and missing genes) or inflated one-to-many orthologs.
 
-A species is flagged (`***`) if SpanZ or FamZ exceeds the threshold.
+A species is flagged (`***`) if OrthoZ or FamZ exceeds the threshold.
 
 ```
 === Species QC Diagnostics ===
-  span-z threshold: 3.0
+  ortho-z threshold: 3.0
   fam-z threshold:  3.0
   one-to-one orthologs: 11088
   total families: 17511
   scored families (spanning): 288
   
-  Species                        FlagFam     FamZ    SpanZ   Flag
-  ------------------------- ------------ -------- -------- ------
-  HLammLeuc1                     49/5377   -0.821   -0.982
-  HLcalLat1A                    199/5377   -0.190   -0.058
-  HLcynGun1                     134/5377   -0.463   -0.237
-  HLictTrid4A                   108/5377   -0.573   -0.679
-  HLmarFlav2A                    66/5377   -0.749   -0.423
-  HLmarHim1                     436/5377    0.808   -0.640
-  HLmarMar1                      94/5377   -0.632    0.071
-  HLmarMon3                      52/5377   -0.808   -0.480
-  HLmarVanc2                    969/5377    3.051   -0.482    ***
-  HLsciCar1                     179/5377   -0.274   -0.437
-  HLsciNig1                     256/5377    0.050    0.627
-  HLsciVul1                     167/5377   -0.324   -0.669
-  HLspeDau1                     529/5377    1.199    0.012
-  HLuroPar2A                    355/5377    0.467    0.128
-  HLxerIna1                     115/5377   -0.543    1.034
-  HLxerRut1                     197/5377   -0.198    3.216    ***
+  Species                        FlagFam     FamZ    OrthoZ   Flag
+  ------------------------- ------------ -------- --------- ------
+  HLammLeuc1                     49/5377   -0.821    -0.982
+  HLcalLat1A                    199/5377   -0.190    -0.058
+  HLcynGun1                     134/5377   -0.463    -0.237
+  HLictTrid4A                   108/5377   -0.573    -0.679
+  HLmarFlav2A                    66/5377   -0.749    -0.423
+  HLmarHim1                     436/5377    0.808    -0.640
+  HLmarMar1                      94/5377   -0.632     0.071
+  HLmarMon3                      52/5377   -0.808    -0.480
+  HLmarVanc2                    969/5377    3.051    -0.482    ***
+  HLsciCar1                     179/5377   -0.274    -0.437
+  HLsciNig1                     256/5377    0.050     0.627
+  HLsciVul1                     167/5377   -0.324    -0.669
+  HLspeDau1                     529/5377    1.199     0.012
+  HLuroPar2A                    355/5377    0.467     0.128
+  HLxerIna1                     115/5377   -0.543     1.034
+  HLxerRut1                     197/5377   -0.198     3.216    ***
 
-  WARNING: 1 species flagged as potential orthogroup inflators (span_z > 3.0):
-    - HLxerRut1: span_z=3.22
+  WARNING: 1 species flagged as potential orthogroup inflators (ortho_z > 3.0):
+    - HLxerRut1: ortho_z=3.22
 
   WARNING: 1 species flagged for abnormal copy-number estimates (fam_z > 3.0):
     - HLmarVanc2: fam_z=3.05 (969/5377 families)
