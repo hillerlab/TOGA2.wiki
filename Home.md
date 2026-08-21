@@ -1,5 +1,5 @@
 # TOGA2
-<img src="https://github.com/hillerlab/TOGA2/blob/main/wiki/LOGO_TOGA2.png" width="350”>
+<img src="https://github.com/hillerlab/TOGA2/blob/main/wiki/LOGO_TOGA2.png" width=“350">
 
 TOGA2 is a revised version of Tool to infer Orthologs from Genome Alignments, which doubles down on the strong points of the original tool while reducing memory and runtime requirements and adding multiple new features.
 
