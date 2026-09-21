@@ -7,6 +7,13 @@
     1. [With BED input](#withbedinput)
     2. [With GTF/GFF3 input](#withgtfgff3input)
 3. [Output](#output)
+    1. [`${prefix}.toga.transcripts.bed`](#prefixtoga)
+    2. [`${prefix}.toga.isoforms.tsv`](#)
+    3. [`${prefix}.toga.U12introns.bed`](#)
+    4. [`${prefix}.toga.genes.bed`](#)
+    5. [`${prefix}.sleasy.exons.2bit`](#)
+    6. [`rejected_items.tsv`](#)
+    7. [Immunoglobulin annotation files](#immunoglobulinannotationfiles)
 4. [Advanced settings](#advancedsettings)
     1. [Isoform filtering](#isoformfiltering)
     2. [Minimal exon and intron lengths](#minimalexonandintronlengths)
@@ -45,6 +52,7 @@ highly recommended to set `--prefix` to keep track of input files across differe
 ## `${prefix}.toga.isoforms.tsv`
 ## `${prefix}.toga.U12introns.bed`
 ## `${prefix}.toga.genes.bed`
+## `${prefix}.sleasy.exons.2bit`
 ## `rejected_items.tsv`
 ## Immunoglobulin annotation files
 
