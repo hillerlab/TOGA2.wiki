@@ -1,3 +1,26 @@
+# Contents
+> [!TIP]
+> * For minimal required input, consult the [Mandatory input](#mandatoryinput) section.  
+> * For programmatic production of reference input BED file and "semi-mandatory” files, see the [`prepare-input` mode](https://github.com/hillerlab/TOGA2/wiki/Automated-input-generation-with-%22prepare%E2%80%90input%22-mode) page.
+1. [Mandatory input](#mandatoryinput)
+    1. [2bit genome files](#2bitgenomefiles)
+    2. [Alignment chain files](#alignmentchainfiles)
+        1. [Aligning genomes with recommended pipeline](#aligninggenomesiwithrecommendedpipeline)
+        2. [Aligning genomes with custom pipelines](#aligninggenomeswithcustompipelines)
+        3. [Extracting alignment chains from HAL multiple genome alignment format](#extractingalignmentchainsfromhalmultiplegenomealignment)
+        4. [Chain file sanity checklist](#chainfilesanitychecklist)
+    3. [Reference annotation BED file](#referenceannotationbedfile)
+        1. [BED file sanity checklist](#bedfilesanitychecklist)
+        2. [Converting GTF/GFF files into BED12 format](#convertinggtfgfffilesintobed12format)
+2. [Semi-mandatory input](#semimandatoryinput)
+    1. [Isoform table](#isoformtable)
+        1. [Isoform file sanity checklist](#isoformfilesanitychecklist)
+    2. [U12 & non-canonical U2 introns file](#u12&noncanonicalu2introns)
+    3. [SpliceAI output directory](#spliceaioutputdirectory)
+3. [Additional input](#additionalinput)
+    1. [CESAR2 profiles](#cesar2profiles)
+    2. [Transcript URL table](#transcripturltable)
+
 # Mandatory input
 The following file are required for TOGA2 to run.
 ## 2bit genome files
@@ -51,7 +74,7 @@ Below is a non-exhaustive list of potential quirks to check your chain files for
 3. The `prepare-input` mode automatically tests the input annotation for the points listed above. If you use TOGA2 with a custom BED file input, running preparation pipeline on your input data beforehand is highly recommended.
 4. Alternatively, transcripts that do not comply with the requirements above are discarded at the `setup` step of the TOGA2 pipeline. For the purpose of gene loss analysis, these transcripts are assigned an *N* loss status. Reference genes which have all their isoforms discarded due to technical issues are also classified as *N*.
 
-### Converting GTF/GFF files into Bed12 format
+### Converting GTF/GFF files into BED12 format
 > [!NOTE] 
 > To be expanded
 
@@ -75,8 +98,8 @@ ENSG00000157388	XM_005265448.4#CACNA1D
 ```
 The isoform file is provided to TOGA2 `run` mode with the `--isoform_file` option. This option is considered semi-mandatory and is expected by default unless the `--no_isoform_file` flag is set.
 >[!WARNING]
->If the isoform file is not provided, TOGA2 does not report the gene level loss statistics in the `loss_summary.tsv` file. For other applications where the reference gene composition is relevant, TOGA2 treats <u>each</u> reference transcript <u>as a separate gene</u>. In case of alternative splicing events, the independent isoform treatment might distort the orthology relationship statistics. For example, an otherwise 1:1 gene correspondence is classified as many:one if multiple isoforms of the reference gene map to the same locus in the query.  \
->That being said, the only safe scenario for omitting the isoform file input is if your reference is known to have little to know alternative splicing. For all statistics involving reference genes that are not explicitly reported, use the transcript level statistics instead.
+> If the isoform file is not provided, TOGA2 does not report the gene level loss statistics in the `loss_summary.tsv` file. For other applications where the reference gene composition is relevant, TOGA2 treats <u>each</u> reference transcript <u>as a separate gene</u>. In case of alternative splicing events, the independent isoform treatment might distort the orthology relationship statistics. For example, an otherwise 1:1 gene correspondence is classified as many:one if multiple isoforms of the reference gene map to the same locus in the query.  
+> That being said, the only safe scenario for omitting the isoform file input is if your reference is known to have little to know alternative splicing. For all statistics involving reference genes that are not explicitly reported, use the transcript level statistics instead.
 
 
 ### Isoform file sanity checklist
