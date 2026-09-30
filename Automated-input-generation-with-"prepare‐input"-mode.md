@@ -3,9 +3,9 @@
 >For minimal setup command, go to [Minimal setup](#minimal-setup) section
 
 1. [Overview](#overview)
-2. [Minimal setup](#minimalsetup)
-    1. [With BED input](#withbedinput)
-    2. [With GTF/GFF3 input](#withgtfgff3input)
+2. [Minimal setup](#minimal-setup)
+    1. [With BED input](#with-bed-input)
+    2. [With GTF/GFF3 input](#with-gtfgff3-input)
 3. [Output](#output)
     1. [`${prefix}.toga.transcripts.bed`](#prefixtogatranscriptsbed)
     2. [`${prefix}.toga.isoforms.tsv`](#prefixtogaisoformstsv)
