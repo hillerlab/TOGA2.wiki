@@ -1,6 +1,6 @@
 # Contents
 >[!TIP]
->For minimal setup command, go to [Minimal setup](#minimalsetup) section
+>For minimal setup command, go to [Minimal setup](#minimal-setup) section
 
 1. [Overview](#overview)
 2. [Minimal setup](#minimalsetup)
