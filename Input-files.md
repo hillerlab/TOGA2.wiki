@@ -126,10 +126,16 @@ The directory is expected to store four [BigWig](https://genome.ucsc.edu/goldenP
 All BigWig files are expected to have headers to count the start positions from. Each Wiggle block has both fixed step and span equal to 1. Each line between the headers corresponds to the respective genomic position and contains the corresponding splice site dinucleotide start probability.
 
 ```
-HERE BE AN EXAMPLE
+fixedStep chrom=chr1 start=1 step=1 span=1
+0
+0
+0
+0
+0.0017
+--
 ```
 
-The SpliceAI directory with the necessary files can be generated with the TOGA2 `spliceai` mode. The resulting f See [SpliceAI prediction generation with “spliceai" mode](https://github.com/hillerlab/TOGA2/wiki/SpliceAI-prediction-generation-with-“spliceai%22-mode) for annotation generation and file specification.
+The SpliceAI directory with the necessary files can be generated with the TOGA2 `spliceai` mode. See [SpliceAI prediction generation with “spliceai" mode](https://github.com/hillerlab/TOGA2/wiki/SpliceAI-prediction-generation-with-“spliceai%22-mode) for annotation generation and file specification.
 
 
 # Additional input
