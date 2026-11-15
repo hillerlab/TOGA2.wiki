@@ -75,8 +75,7 @@ Below is a non-exhaustive list of potential quirks to check your chain files for
 4. Alternatively, transcripts that do not comply with the requirements above are discarded at the `setup` step of the TOGA2 pipeline. For the purpose of gene loss analysis, these transcripts are assigned an *N* loss status. Reference genes which have all their isoforms discarded due to technical issues are also classified as *N*.
 
 ### Converting GTF/GFF files into BED12 format
-> [!NOTE] 
-> To be expanded
+TOGA2 `run` mode does not support GTF/GFF3 format input. You can, however, use these file formats to prepare TOGA2-compatible annotation files with [`prepare-input` mode](https://github.com/hillerlab/TOGA2/wiki/Automated-input-generation-with-%22prepare%E2%80%90input%22-mode). Alternatively, you can manually convert your GTF/GFF3 file into BED format directly, for example, with [gxf2bed](https://github.com/alejandrogzi/gxf2bed).
 
 # Semi-mandatory input
 The following files are not required for TOGA2 execution but provide the best annotation experience. Starting from version 2.0.7, the respective command line arguments are mandatory in TOGA2; if you do not have or do not want to provide any of these files, you have to set the respective placeholder flag.
