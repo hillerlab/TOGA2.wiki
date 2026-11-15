@@ -108,8 +108,26 @@ The isoform file is provided to TOGA2 `run` mode with the `--isoform_file` optio
 * If you reuse the TOGA1 input files, **do not** use the legacy `reg_{number}` notation for query gene naming. The `reg_` notation is used by TOGA2 for provisional gene naming in the intermediate output files; using the same notation for reference names may result in name collision and lead to compromised orthology classification results.
 
 ## U12 & non-canonical U2 introns file
-> [!NOTE] 
-> To be expanded
+TOGA2 classifies reference introns by two axes:
+
+* **Spliceosome type**: introns divide inton U2 or U12 depending on the spliceosome type used for their splicing;
+* **Canonicity**: introns are considered canonical if they have GT dinucleotide in the donor position and AG dinucleotide in the acceptor position.
+
+TOGA2 adopts the assumption that intron class changes are relatively rare events, and that therefore orthologous query introns likely retain the same spliceosome and canonicity class as their reference counterpart. Following this assumption, reference intron classification information is used by TOGA2 to:
+* select the appropriate class-specific CESAR2 profiles for exon alignment;
+* separate potential U12/non-canonical introns from splice site mutations in the query.
+
+Any given intron can be either U2 or U12, but not both; however, it can have a canonical donor and a non-canonical acceptor site, or vice versa, for example, U2 intron `GT-CC` has a canonical donor site dinucleotide (`GT`) and a non-canonical acceptor dinucleotide (`CC`). In early TOGA2 releases, an intron was considered non-canonical if at least one of its splice sites had a non-canonical dinucleotide. Starting from version `v2.0.7`, TOGA2 `run` mode treats donor and acceptor sites separately in terms of canonicity by default. You can restore the legacy behaviour by providing `--joint_splice_site_treatment` to `toga2.py run`.
+
+Canonical U2 introns comprise the majority of vertebrate introns and are considered to be a default intron class. Data on other intron classes in the reference genome are passed to TOGA2 in the BED6 format:
+```
+chr1	244970252	244970254	intron14168_U2_CG-CG	0	-
+```
+, where columns 1 to 3 contain intron coordinates, and column 4 contains the intron identifier **in the following format**: `<custom_identifier>_<spliceosome_class>_<donor_dinucleotide>-<acceptor dinucleotide>`.
+
+The U12/non-canonical intron file is provided to `toga2.py run` with `-u12/--u12_file` option and is considered semi-mandatory input. If you do not have intron classification input or consider the impact of U12/non-canonical U2 introns to be negligible in your reference/query pair, TOGA2 still expects you to provide the `--no_u12_file` flag explicitly.
+
+TOGA2 `prepare-input` mode generates reference intron classification file `toga2.U12intorns.bed`, using [intronIC](https://github.com/glarue/intronIC) for intron classification and canonicity class inference . Alternatively, you can run IntronIC manually or fetch the information on U12 introns from a third-party database (e.g., [U12DB](https://genome.crg.eu//cgi-bin/u12db/u12db.cgi)). Note, however, that in the latter two cases the burden of intron class formatting lies solely on the user.
 
 ## SpliceAI output directory
 
