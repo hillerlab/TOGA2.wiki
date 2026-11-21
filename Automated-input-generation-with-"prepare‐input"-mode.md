@@ -6,23 +6,50 @@
 2. [Minimal setup](#minimal-setup)
     1. [With BED input](#with-bed-input)
     2. [With GTF/GFF3 input](#with-gtfgff3-input)
-3. [Output](#output)
+3. [Annotation filtering](#annotation-filtering)
+    1. [Transcript-level artefacts](#transcriptlevel-artefacts)
+        1. [“Hard” filters](#hard-filters)
+        2. [Short exon filter]()
+        3. [Short intron filter]()
+        4. [Nonsense-mediated decay (NMD) filter]()
+        5. ["Soft-filtered” item rescue]()
+    2. [Gene-level artefacts](#genelevel-artefacts)
+        1. [Gene model fragmentation (fission)]()
+        2. [Gene fusion]()
+4. [Transcript/gene naming](#transcriptgene-naming)
+5. [Intron classification with intronIC]()
+6. [CESAR2 profile generation]()
+7. [Output](#output)
     1. [`${prefix}.toga.transcripts.bed`](#prefixtogatranscriptsbed)
     2. [`${prefix}.toga.isoforms.tsv`](#prefixtogaisoformstsv)
     3. [`${prefix}.toga.U12introns.bed`](#prefixtogau12intronsbed)
     4. [`${prefix}.toga.genes.bed`](#prefixtogagenesbed)
     5. [`${prefix}.sleasy.exons.2bit`](#prefixsleasyexons2bit)
     6. [`rejected_items.tsv`](#rejecteditemstsv)
-    7. [Immunoglobulin annotation files](#immunoglobulinannotationfiles)
-4. [Advanced settings](#advancedsettings)
-    1. [Isoform filtering](#isoformfiltering)
-    2. [Minimal exon and intron lengths](#minimalexonandintronlengths)
-    3. [Nonsense-mediated decay filter](#nonsensemediateddecayfilter)
+    7. [`rename_map.tsv`](#renamemaptsv)
+    8. [`fission_map.tsv`](#fissionmaptsv)
+    9. [`fusion_map.tsv`](#fusionmaptsv)
+    10. [Immunoglobulin annotation files](#immunoglobulinannotationfiles)
+8. [Additional features]()
 
-# Overview
-Given a reference genome sequence and a minimal file with coding transcripts’ coordinates, all the remaining [input files](https://github.com/hillerlab/TOGA2/wiki/Input-files) can be generate with the TOGA2 `prepare-input` mode. 
+# 1. Overview
+Given a reference genome sequence and a minimal file with coding transcripts’ coordinates, all the remaining [input files](https://github.com/hillerlab/TOGA2/wiki/Input-files) can be generate with the TOGA2 `prepare-input` mode. In brief, the command does the following:
 
-# Minimal setup
+1. Filters the transcript input from transcript-level artefacts (shifted reading frames, bogus short exons/introns)
+2. If gene-level annotation is available, resolves gene-level artefacts (gene model fragmentation, gene fusion);
+3. Classifies all input annotation introns with [intronIC](https://github.com/glarue/intronIC)
+4. Extract splicing donor and acceptor patterns and prepares [CESAR2](https://github.com/hillerlab/CESAR2.0) profiles for each intron class.
+
+The detailed pipeline looks as follows:
+<table align="center">
+  <tr><td align="center"><img src="https://github.com/hillerlab/TOGA2/blob/main/wiki/prepare-input_diagram.png" width="450" alt="prepare-input flowchart"></td></tr>
+  <tr><td align="center"><b>Figure 1.</b> TOGA2 <code>prepare-input</code> mode flowchart. Figure is prepared with Claude Sonnet 5.5.</td></tr>
+</table>
+
+>[!TIP]
+>The command can be invoked directly from `toga2.py`: `toga2.py prepare-input`. If launched with no arguments or with either of `-h/-help/--help` flags, the command will provide detailed help message.
+
+# 2. Minimal setup
 By default, `prepare-input` requires two named arguments to proceed:
 * `--ref_2bit` is a path to the reference genome sequence, in 2bit format
 * `--ref_annot` is a path to the source reference annotation file, either in BED or in GTF/GFF3 format
@@ -43,7 +70,16 @@ toga2.py prepare-input --ref_2bit my_ref.2bit --ref_annot my_ref.gtf --annot_for
 toga2.py prepare-input --ref_2bit my_ref.2bit --ref_annot my_ref.gff3 --annot_format gff
 ```
 
-# Output
+# 3. Annotation filtering
+## 3.1. "Hard
+
+# 4. Transcript/gene naming
+
+# 5. Intron classification with intronIC
+
+# 6. CESAR2 profile generation
+
+# 7. Output
 By default, the results are saved to `` directory. A custom output path can be set with `--output` option.  
 All file names are prepended with a reference prefix set with `--prefix` option. By default, the prefix is kept empty; nonetheless, it is 
 highly recommended to set `--prefix` to keep track of input files across different references. The breakdown below assumes that the `--prefix` is set to a non-empty value.
@@ -54,22 +90,9 @@ highly recommended to set `--prefix` to keep track of input files across differe
 ## `${prefix}.toga.genes.bed`
 ## `${prefix}.sleasy.exons.2bit`
 ## `rejected_items.tsv`
+## `rename_map.tsv`
+## `fission_map.tsv`
+## `fusion_map.tsv`
 ## Immunoglobulin annotation files
 
-# Advanced settings
-
-## Isoform filtering
-
-> [!IMPORTANT]
-> External isoform mapping is (currently) **not** supported if GTF/GFF3 input is provided. Setting both `--ref_isoforms` and `--annot_format gtf/gff` causes error-exit with the following error message:
-> ```
-> Ref annotation format was set to gtf/gff, which is incompatible with the external isoform mapping. Please remove the isoform file from the settings or provide a BED annotation file instead.
-> ```
-
-## Minimal exon and intron lengths
-
-## Nonsense-mediated decay filter
-
-## Intron length filter for IntronIC
-
-## Intron length filter for CESAR2 profiles
+# 8. Additional features
