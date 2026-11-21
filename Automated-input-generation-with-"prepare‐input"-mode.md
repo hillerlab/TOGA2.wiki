@@ -9,13 +9,13 @@
 3. [Annotation filtering](#annotation-filtering)
     1. [Transcript-level artefacts](#transcriptlevel-artefacts)
         1. [“Hard” filters](#hard-filters)
-        2. [Short exon filter]()
-        3. [Short intron filter]()
-        4. [Nonsense-mediated decay (NMD) filter]()
-        5. ["Soft-filtered” item rescue]()
+        2. [Short exon filter](#short-exon-filter)
+        3. [Short intron filter](#short-intron-filter)
+        4. [Nonsense-mediated decay (NMD) filter](#nonsensemediated-decay-nmd-filter)
+        5. ["Soft-filtered” transcript rescue](#soft-filtered-transcript-rescue)
     2. [Gene-level artefacts](#genelevel-artefacts)
-        1. [Gene model fragmentation (fission)]()
-        2. [Gene fusion]()
+        1. [Gene model fragmentation (fission)](#gene-model-fragmentation-fission)
+        2. [Gene fusion](#gene-fusion)
 4. [Transcript/gene naming](#transcriptgene-naming)
 5. [Intron classification with intronIC]()
 6. [CESAR2 profile generation]()
@@ -71,7 +71,15 @@ toga2.py prepare-input --ref_2bit my_ref.2bit --ref_annot my_ref.gff3 --annot_fo
 ```
 
 # 3. Annotation filtering
-## 3.1. "Hard
+## 3.1. Transcript-level artefacts
+### 3.1.1. “Hard” filters
+### 3.1.2. Short exon filter
+### 3.1.3. Short intron filter
+### 3.1.4. Nonsense-mediated decay (NMD) filter
+### 3.1.5. "Soft-filtered” item rescue
+## 3.2. Gene-level artefacts
+### 3.2.1. Gene model fragmentation (fission)
+### 3.2.2. Gene fusion
 
 # 4. Transcript/gene naming
 
